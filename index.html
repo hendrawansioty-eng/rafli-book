@@ -704,6 +704,181 @@ document.addEventListener("fullscreenchange", function() {
 
 });
 
+// =====================================
+// SISTEM LOGIN DAN VERIFIKASI EMAIL
+// =====================================
+
+const authPanel = document.getElementById("authPanel");
+const appArea = document.getElementById("app");
+
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+
+const loginBtn = document.getElementById("loginBtn");
+const registerBtn = document.getElementById("registerBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+const authMessage = document.getElementById("authMessage");
+
+
+// STATUS LOGIN PENGGUNA
+onAuthStateChanged(auth, async (user) => {
+
+  if (user) {
+
+    try {
+      await reload(user);
+
+      if (user.emailVerified) {
+
+        authPanel.style.display = "none";
+        appArea.style.display = "block";
+
+        authMessage.textContent = "";
+
+      } else {
+
+        authPanel.style.display = "block";
+        appArea.style.display = "none";
+
+        authMessage.textContent =
+          "Silakan verifikasi email sebelum membaca PDF.";
+
+      }
+
+    } catch (error) {
+
+      console.error(error);
+
+      authPanel.style.display = "block";
+      appArea.style.display = "none";
+
+    }
+
+  } else {
+
+    authPanel.style.display = "block";
+    appArea.style.display = "none";
+
+  }
+
+});
+
+
+// DAFTAR AKUN BARU
+registerBtn.addEventListener("click", async () => {
+
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+
+  if (!email || !password) {
+    authMessage.textContent =
+      "Masukkan email dan kata sandi terlebih dahulu.";
+    return;
+  }
+
+  try {
+
+    authMessage.textContent = "Membuat akun...";
+
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await sendEmailVerification(result.user);
+
+    await signOut(auth);
+
+    authMessage.textContent =
+      "Akun berhasil dibuat. Silakan buka email untuk verifikasi.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    authMessage.textContent =
+      "Pendaftaran gagal: " + error.message;
+
+  }
+
+});
+
+
+// MASUK KE AKUN
+loginBtn.addEventListener("click", async () => {
+
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+
+  if (!email || !password) {
+    authMessage.textContent =
+      "Masukkan email dan kata sandi.";
+    return;
+  }
+
+  try {
+
+    authMessage.textContent = "Memeriksa akun...";
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await reload(result.user);
+
+    if (!result.user.emailVerified) {
+
+      await sendEmailVerification(result.user);
+
+      await signOut(auth);
+
+      authMessage.textContent =
+        "Email belum diverifikasi. Tautan verifikasi telah dikirim ulang.";
+
+      return;
+    }
+
+    authMessage.textContent = "Login berhasil.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    authMessage.textContent =
+      "Login gagal: " + error.message;
+
+  }
+
+});
+
+
+// KELUAR DARI AKUN
+logoutBtn.addEventListener("click", async () => {
+
+  try {
+
+    await signOut(auth);
+
+    authEmail.value = "";
+    authPassword.value = "";
+
+    authMessage.textContent = "Anda telah keluar.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    authMessage.textContent =
+      "Gagal keluar dari akun.";
+
+  }
+
+});
+
 </script>
 
 </body>
