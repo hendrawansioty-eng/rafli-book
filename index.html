@@ -331,8 +331,9 @@ fileInput.addEventListener("change", async function(event) {
     const buffer = await file.arrayBuffer();
 
     pdfDocument = await pdfjsLib.getDocument({
-      data: new Uint8Array(buffer)
-    }).promise;
+  data: new Uint8Array(buffer),
+  isEvalSupported: false
+}).promise;
 
     total = pdfDocument.numPages;
 
