@@ -268,7 +268,38 @@ body.fullscreen .book-area {
   Membaca lebih nyaman, kapan saja dan di mana saja.
 </div>
 
-<script>
+<script type="module">
+ // FIREBASE SDK
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getAuth,
+  setPersistence,
+  browserLocalPersistence,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
+  signOut,
+  onAuthStateChanged,
+  reload
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+// KONFIGURASI FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyCGGxIOPvW_xqgwGIJ8309dno1rM28t6Pc",
+  authDomain: "rafli-book.firebaseapp.com",
+  projectId: "rafli-book",
+  storageBucket: "rafli-book.firebasestorage.app",
+  messagingSenderId: "572509854152",
+  appId: "1:572509854152:web:ad73683060e81f09fc88fd"
+};
+
+// HUBUNGKAN FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// PERTAHANKAN SESI LOGIN
+await setPersistence(auth, browserLocalPersistence); 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
