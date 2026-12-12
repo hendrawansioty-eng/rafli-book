@@ -204,6 +204,13 @@ body.fullscreen .book-area {
 <header>
   <h2>RAFLI BOOK</h2>
   <p>Digital Library • Read Your Favorite Books</p>
+  <button
+  id="themeToggle"
+  type="button"
+  style="padding:10px 16px; margin:10px; border-radius:8px; cursor:pointer; background:#b38b50; color:white; border:none;"
+>
+  ☀️ Mode Siang
+  </button>
 </header>
 <!-- AREA LOGIN RAFLI BOOK -->
 <div id="authPanel" style="
@@ -889,7 +896,34 @@ logoutBtn.addEventListener("click", async () => {
   }
 
 });
+// =================================
+// FITUR MODE MALAM DAN MODE SIANG
+// =================================
 
+const themeToggle = document.getElementById("themeToggle");
+
+// Memuat tema yang tersimpan
+const savedTheme = localStorage.getItem("rafliBookTheme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙 Mode Malam";
+} else {
+    themeToggle.textContent = "☀️ Mode Siang";
+}
+
+// Mengganti tema ketika tombol ditekan
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        localStorage.setItem("rafliBookTheme", "light");
+        themeToggle.textContent = "🌙 Mode Malam";
+    } else {
+        localStorage.setItem("rafliBookTheme", "dark");
+        themeToggle.textContent = "☀️ Mode Siang";
+    }
+});
 </script>
 
 </body>
