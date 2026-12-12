@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFLi BOOK</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #151515;
+  color: white;
+  font-family: Georgia, serif;
+}
+
+header {
+  padding: 18px;
+  text-align: center;
+  background: #101010;
+  border-bottom: 1px solid #333;
+}
+
+header h2 {
+  margin: 0;
+  color: #d7b77b;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 8px;
+}
+
+button, .file-label {
+  background: #b38b50;
+  color: #111;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:disabled {
+  opacity: .4;
+}
+
+.file-label {
+  display: inline-block;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.book-area {
+  width: 100%;
+  min-height: 65vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+#book {
+  width: 100%;
+  max-width: 1100px;
+  height: min(72vh, 780px);
+  margin: auto;
+}
+
+.page {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 15px #0008;
+}
+
+.page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+
+.status {
+  text-align: center;
+  color: #d7b77b;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.page-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.page-control input {
+  width: 65px;
+  padding: 9px;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid #777;
+}
+
+#progress {
+  width: 85%;
+  max-width: 500px;
+  height: 5px;
+  background: #444;
+  margin: 8px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #d7b77b;
+}
+
+.info {
+  text-align: center;
+  padding: 15px;
+  color: #999;
+  font-size: 12px;
+}
+
+#loading {
+  text-align: center;
+  color: #d7b77b;
+  padding: 20px;
+}
+
+body.fullscreen {
+  background: #080808;
+}
+
+body.fullscreen .book-area {
+  height: 85vh;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 14px 5px;
+  }
+
+  #book {
+    height: 65vh;
+  }
+
+  .toolbar {
+    gap: 6px;
+  }
+
+  button, .file-label {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .book-area {
+    padding: 4px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>RAFLI BOOK</h2>
+  <p>Digital Library • Read Your Favorite Books</p>
+</header>
+
+<div class="toolbar">
+
+  <label class="file-label" for="pdfFile">
+    📂 Buka PDF
+  </label>
+
+  <input
+    type="file"
+    id="pdfFile"
+    accept="application/pdf,.pdf"
+  >
+
+  <button id="prev" disabled>
+    ◀ Sebelumnya
+  </button>
+
+  <button id="next" disabled>
+    Berikutnya ▶
+  </button>
+
+  <button id="fullscreen">
+    ⛶ Layar Penuh
+  </button>
+
+</div>
+
+<div id="loading">
+  Pilih file PDF untuk mulai membaca.
+</div>
+
+<div class="book-area">
+  <div id="book"></div>
+</div>
+
+<div class="status" id="pageStatus">
+  Belum ada buku dibuka
+</div>
+
+<div id="progress">
+  <div id="progressBar"></div>
+</div>
+
+<div class="page-control">
+
+  <span>Halaman:</span>
+
+  <input
+    type="number"
+    id="pageNumber"
+    min="1"
+    value="1"
+    disabled
+  >
+
+  <span id="totalPages">/ 0</span>
+
+  <button id="goPage" disabled>
+    Buka
+  </button>
+
+</div>
+
+<div class="toolbar">
+  <button id="zoomOut" disabled>− Zoom</button>
+  <button id="zoomIn" disabled>+ Zoom</button>
+</div>
+
+<div class="info">
+  RAFXORA BOOK © 2026
+  <br>
+  Membaca lebih nyaman, kapan saja dan di mana saja.
+</div>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const fileInput = document.getElementById("pdfFile");
+const bookElement = document.getElementById("book");
+const loading = document.getElementById("loading");
+
+const prevButton = document.getElementById("prev");
+const nextButton = document.getElementById("next");
+const fullscreenButton = document.getElementById("fullscreen");
+
+const pageNumber = document.getElementById("pageNumber");
+const totalPages = document.getElementById("totalPages");
+const pageStatus = document.getElementById("pageStatus");
+const progressBar = document.getElementById("progressBar");
+
+const goPage = document.getElementById("goPage");
+const zoomIn = document.getElementById("zoomIn");
+const zoomOut = document.getElementById("zoomOut");
+
+let pdfDocument = null;
+let pageFlip = null;
+let total = 0;
+let zoom = 1;
+
+const renderedPages = new Set();
+const renderingPages = new Map();
+
+
+// MEMBUKA FILE PDF
+fileInput.addEventListener("change", async function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (file.type !== "application/pdf" &&
+      !file.name.toLowerCase().endsWith(".pdf")) {
+    alert("Pilih file PDF yang benar.");
+    return;
+  }
+
+  try {
+
+    loading.style.display = "block";
+    loading.textContent = "Sedang membuka buku...";
+
+    if (pageFlip) {
+      pageFlip.destroy();
+      pageFlip = null;
+    }
+
+    bookElement.innerHTML = "";
+
+    renderedPages.clear();
+    renderingPages.clear();
+
+    pdfDocument = null;
+
+    const buffer = await file.arrayBuffer();
+
+    pdfDocument = await pdfjsLib.getDocument({
+      data: new Uint8Array(buffer)
+    }).promise;
+
+    total = pdfDocument.numPages;
+
+    await createBook();
+
+    loading.style.display = "none";
+
+  } catch(error) {
+
+    console.error(error);
+
+    loading.textContent =
+      "Gagal membuka PDF. Periksa file dan koneksi internet.";
+
+    alert("PDF tidak dapat dibuka.");
+
+  }
+
+});
+
+
+// MEMBUAT HALAMAN BUKU
+async function createBook() {
+
+  bookElement.innerHTML = "";
+
+  for (let i = 0; i < total; i++) {
+
+    const page = document.createElement("div");
+
+    page.className = "page";
+
+    const canvas = document.createElement("canvas");
+
+    canvas.dataset.page = i + 1;
+
+    page.appendChild(canvas);
+
+    bookElement.appendChild(page);
+
+  }
+
+  // Render beberapa halaman pertama terlebih dahulu
+  const initialPages = Math.min(total, 4);
+
+  for (let i = 0; i < initialPages; i++) {
+    await renderPage(i);
+  }
+
+  pageFlip = new St.PageFlip(
+    bookElement,
+    {
+      width: 520,
+      height: 780,
+      size: "stretch",
+
+      minWidth: 280,
+      maxWidth: 650,
+
+      minHeight: 420,
+      maxHeight: 900,
+
+      showCover: true,
+      usePortrait: true,
+      mobileScrollSupport: false,
+
+      flippingTime: 800,
+
+      drawShadow: true,
+      maxShadowOpacity: 0.5,
+
+      autoSize: true,
+      startPage: 0
+    }
+  );
+
+  const pages = bookElement.querySelectorAll(".page");
+
+  pageFlip.loadFromHTML(pages);
+
+  pageFlip.on("flip", function(event) {
+
+    const current = event.data;
+
+    updateStatus(current);
+
+    // Siapkan halaman di sekitar halaman yang sedang dibaca
+    for (let i = current - 2; i <= current + 3; i++) {
+
+      if (i >= 0 && i < total) {
+        renderPage(i);
+      }
+
+    }
+
+  });
+
+  updateStatus(0);
+
+  prevButton.disabled = false;
+  nextButton.disabled = false;
+  goPage.disabled = false;
+  pageNumber.disabled = false;
+  zoomIn.disabled = false;
+  zoomOut.disabled = false;
+
+  pageNumber.max = total;
+  pageNumber.value = 1;
+
+  totalPages.textContent = "/ " + total;
+
+}
+
+
+// MERENDER HALAMAN ASLI PDF
+async function renderPage(index) {
+
+  if (!pdfDocument) return;
+
+  if (index < 0 || index >= total) return;
+
+  if (renderedPages.has(index)) return;
+
+  if (renderingPages.has(index)) {
+    return renderingPages.get(index);
+  }
+
+  const promise = (async function() {
+
+    try {
+
+      const page = await pdfDocument.getPage(index + 1);
+
+      const viewport = page.getViewport({
+        scale: 1.5
+      });
+
+      const pageElement =
+        bookElement.querySelectorAll(".page")[index];
+
+      const canvas = pageElement.querySelector("canvas");
+
+      const context = canvas.getContext("2d");
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport
+      }).promise;
+
+      renderedPages.add(index);
+
+      page.cleanup();
+
+    } catch(error) {
+
+      console.error(
+        "Gagal merender halaman:",
+        index + 1,
+        error
+      );
+
+    } finally {
+
+      renderingPages.delete(index);
+
+    }
+
+  })();
+
+  renderingPages.set(index, promise);
+
+  return promise;
+
+}
+
+
+// MEMPERBARUI INFORMASI HALAMAN
+function updateStatus(index) {
+
+  const current = index + 1;
+
+  pageNumber.value = current;
+
+  pageStatus.textContent =
+    "Halaman " + current + " dari " + total;
+
+  const percentage =
+    (current / total) * 100;
+
+  progressBar.style.width =
+    percentage + "%";
+
+}
+
+
+// HALAMAN SEBELUMNYA
+prevButton.addEventListener("click", function() {
+
+  if (pageFlip) {
+    pageFlip.flipPrev();
+  }
+
+});
+
+
+// HALAMAN BERIKUTNYA
+nextButton.addEventListener("click", function() {
+
+  if (pageFlip) {
+    pageFlip.flipNext();
+  }
+
+});
+
+
+// LANGSUNG KE HALAMAN
+goPage.addEventListener("click", function() {
+
+  if (!pageFlip) return;
+
+  const target = Number(pageNumber.value);
+
+  if (target < 1 || target > total) {
+
+    alert("Nomor halaman tidak tersedia.");
+
+    return;
+
+  }
+
+  pageFlip.turnToPage(target - 1);
+
+});
+
+
+// ZOOM
+function applyZoom() {
+
+  document.querySelectorAll(".page canvas")
+    .forEach(canvas => {
+
+      canvas.style.transform =
+        "scale(" + zoom + ")";
+
+      canvas.style.transformOrigin =
+        "center center";
+
+    });
+
+}
+
+zoomIn.addEventListener("click", function() {
+
+  zoom = Math.min(zoom + 0.1, 1.8);
+
+  applyZoom();
+
+});
+
+zoomOut.addEventListener("click", function() {
+
+  zoom = Math.max(zoom - 0.1, 1);
+
+  applyZoom();
+
+});
+
+
+// LAYAR PENUH
+fullscreenButton.addEventListener("click", async function() {
+
+  try {
+
+    if (!document.fullscreenElement) {
+
+      await document.documentElement.requestFullscreen();
+
+    } else {
+
+      await document.exitFullscreen();
+
+    }
+
+  } catch(error) {
+
+    alert("Mode layar penuh tidak didukung browser.");
+
+  }
+
+});
+
+document.addEventListener("fullscreenchange", function() {
+
+  document.body.classList.toggle(
+    "fullscreen",
+    !!document.fullscreenElement
+  );
+
+});
+
+</script>
+
+</body>
+</html>
