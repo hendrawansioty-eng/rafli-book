@@ -495,7 +495,30 @@ body.light-mode #book.vertical-mode {
   </button>
 
 </div>
+<!-- FITUR BOOKMARK -->
+<div class="toolbar">
+  <button id="bookmarkBtn" disabled>
+    🔖 Tandai Halaman
+  </button>
 
+  <button id="showBookmarksBtn" disabled>
+    📚 Lihat Bookmark
+  </button>
+</div>
+
+<div id="bookmarkList" style="
+  max-width:500px;
+  margin:10px auto;
+  padding:12px;
+  background:#202020;
+  border:1px solid #b38b50;
+  border-radius:10px;
+  display:none;
+  color:white;
+">
+  <h3>🔖 Halaman Tersimpan</h3>
+  <div id="bookmarkItems"></div>
+</div>
 <div class="toolbar">
   <button id="zoomOut" disabled>− Zoom</button>
   <button id="zoomIn" disabled>+ Zoom</button>
@@ -508,6 +531,17 @@ body.light-mode #book.vertical-mode {
 </div>
 </div>
 <script type="module">
+ // =================================
+// SISTEM BOOKMARK RAFLI BOOK
+// =================================
+
+const bookmarkBtn = document.getElementById("bookmarkBtn");
+const showBookmarksBtn = document.getElementById("showBookmarksBtn");
+const bookmarkList = document.getElementById("bookmarkList");
+const bookmarkItems = document.getElementById("bookmarkItems");
+
+let currentBookKey = "";
+let bookmarks = []; 
  // FIREBASE SDK
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
@@ -588,14 +622,25 @@ const renderingPages = new Map();
 
 
 // MEMBUKA FILE PDF
-fileInput.addEventListener("change", async function(event) {
+const file = event.target.files[0];
 
-  const file = event.target.files[0];
+if (!file) return;
 
-  if (!file) return;
+// Identitas lokal dokumen untuk Bookmark
+currentBookKey = "rafliBookBookmark_" +
+  file.name + "_" +
+  file.size + "_" +
+  file.lastModified;
 
-  if (file.type !== "application/pdf" &&
-      !file.name.toLowerCase().endsWith(".pdf")) {
+try {
+  bookmarks = JSON.parse(
+    localStorage.getItem(currentBookKey) || "[]"
+  );
+} catch (error) {
+  bookmarks = [];
+}
+(!file) r if (file.type !== "application/pdf" &&
+      file.name.toLowerCase().endsWith(".pdf")) {
     alert("Pilih file PDF yang benar.");
     return;
   }
