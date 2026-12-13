@@ -478,8 +478,22 @@ const auth = getAuth(app);
 
 // PERTAHANKAN SESI LOGIN
 await setPersistence(auth, browserLocalPersistence); 
+// MEMUAT LIBRARY PDF.JS
+const pdfjsLib = window.pdfjsLib;
+
+if (!pdfjsLib) {
+    throw new Error("PDF.js gagal dimuat.");
+}
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+// MEMUAT LIBRARY PAGEFLIP
+const St = window.St;
+
+if (!St || !St.PageFlip) {
+    throw new Error("PageFlip gagal dimuat.");
+}
 
 const fileInput = document.getElementById("pdfFile");
 const bookElement = document.getElementById("book");
