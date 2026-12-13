@@ -878,30 +878,28 @@ startReadingBtn.addEventListener("click", function() {
 });
 
 
+
 // STATUS LOGIN PENGGUNA
 onAuthStateChanged(auth, async (user) => {
 
-  if (user.emailVerified) {
+  if (user) {
 
-    authPanel.style.display = "none";
-    appArea.style.display = "block";
+    try {
 
-    logoutBtn.hidden = false;
+      await reload(user);
 
-    authMessage.textContent = "";
+      if (user.emailVerified) {
 
-} else {
+        authPanel.style.display = "none";
+        appArea.style.display = "block";
 
-    logoutBtn.hidden = true;
+        logoutBtn.hidden = false;
 
-    authPanel.style.display = "block";
-    appArea.style.display = "none";
+        authMessage.textContent = "";
 
-    authMessage.textContent =
-      "Silakan verifikasi email sebelum membaca PDF.";
+      } else {
 
-  }
- 
+        logoutBtn.hidden = true;
 
         authPanel.style.display = "block";
         appArea.style.display = "none";
@@ -913,14 +911,19 @@ onAuthStateChanged(auth, async (user) => {
 
     } catch (error) {
 
-      console.error(error);
+      console.error("Kesalahan autentikasi:", error);
 
       authPanel.style.display = "block";
       appArea.style.display = "none";
 
+      authMessage.textContent =
+        "Gagal memeriksa akun. Silakan muat ulang halaman.";
+
     }
 
   } else {
+
+    logoutBtn.hidden = true;
 
     authPanel.style.display = "block";
     appArea.style.display = "none";
@@ -928,6 +931,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 
 });
+
 
 
 // DAFTAR AKUN BARU
