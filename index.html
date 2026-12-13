@@ -819,6 +819,7 @@ scrollModeBtn.addEventListener("click", async function() {
   await createBook();
 
 });
+  
 
 // MERENDER HALAMAN ASLI PDF
 async function renderPage(index) {
@@ -905,10 +906,17 @@ function updateStatus(index) {
 
 
 // HALAMAN SEBELUMNYA
-prevButton.addEventListener("click", function() {
 
-  if (pageFlip) {
-    pageFlip.flipPrev();
+nextButton.addEventListener("click", function() {
+
+  if (readerMode === "book" && pageFlip) {
+    pageFlip.flipNext();
+
+  } else if (readerMode === "scroll") {
+
+    const current = Number(pageNumber.value);
+    scrollToPage(current);
+
   }
 
 });
@@ -925,23 +933,44 @@ nextButton.addEventListener("click", function() {
 
 
 // LANGSUNG KE HALAMAN
-goPage.addEventListener("click", function() {
 
-  if (!pageFlip) return;
+goPage.addEventListener("click", function() {
 
   const target = Number(pageNumber.value);
 
   if (target < 1 || target > total) {
-
     alert("Nomor halaman tidak tersedia.");
-
     return;
-
   }
 
-  pageFlip.turnToPage(target - 1);
+  if (readerMode === "book" && pageFlip) {
+    pageFlip.turnToPage(target - 1);
+
+  } else if (readerMode === "scroll") {
+    scrollToPage(target - 1);
+  }
 
 });
+
+
+// PINDAH KE HALAMAN TERTENTU DALAM MODE GESER
+function scrollToPage(index) {
+
+  if (index < 0 || index >= total) return;
+
+  const page = bookElement.querySelectorAll(".page")[index];
+
+  if (!page) return;
+
+  renderPage(index);
+
+  page.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  updateStatus(index);
+}
 
 
 // ZOOM
