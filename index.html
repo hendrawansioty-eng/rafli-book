@@ -517,17 +517,70 @@ body.light-mode .page-control input {
 
 <body>
 
-<header>
-  <h2>RAFLI BOOK</h2>
-  <p>Digital Library • Read Your Favorite Books</p>
-  
-  <button
-  id="themeToggle"
-  type="button"
-  style="padding:10px 16px; margin:10px; border-radius:8px; cursor:pointer; background:#b38b50; color:white; border:none;"
->
-  ☀️ Mode Siang
+
+<header style="
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 12px;
+  background:#080a0e;
+  border-bottom:2px solid #d7b77b;
+  box-shadow:0 3px 15px #d7b77b30;
+">
+
+  <div style="
+    display:flex;
+    align-items:center;
+    gap:12px;
+  ">
+
+    <svg width="65" height="65" viewBox="0 0 100 100"
+      fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 28 C35 12 18 15 10 20 V75 C25 68 40 72 50 85"
+        stroke="#f2c94c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 28 C65 12 82 15 90 20 V75 C75 68 60 72 50 85"
+        stroke="#f2c94c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 28 V85"
+        stroke="#f2c94c" stroke-width="4"/>
+      <path d="M18 28 V65 M82 28 V65"
+        stroke="#f2c94c" stroke-width="3"/>
+    </svg>
+
+    <div>
+      <h2 style="
+        margin:0;
+        font-size:clamp(20px,5vw,34px);
+        color:#ffffff;
+        letter-spacing:1px;
+      ">
+        RAFLi <span style="color:#f2c94c;">BOOK</span>
+      </h2>
+
+      <p style="
+        margin:3px 0 0;
+        color:#cccccc;
+        font-size:11px;
+        font-style:italic;
+      ">
+        Digital Library • Read Your Favorite Books
+      </p>
+    </div>
+
+  </div>
+
+  <button id="themeToggle" type="button"
+    style="
+      width:48px;
+      height:48px;
+      padding:5px;
+      border-radius:50%;
+      font-size:20px;
+      flex-shrink:0;
+    ">
+    ☀️
   </button>
+
   
 </header>
 <!-- AREA LOGIN RAFLI BOOK -->
