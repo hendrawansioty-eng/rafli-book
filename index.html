@@ -862,6 +862,21 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 const authMessage = document.getElementById("authMessage");
 
+// TOMBOL MULAI MEMBACA
+const startReadingBtn = document.getElementById("startReadingBtn");
+const homePanel = document.getElementById("homePanel");
+const readerPanel = document.getElementById("readerPanel");
+
+startReadingBtn.addEventListener("click", function() {
+    homePanel.style.display = "none";
+    readerPanel.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
 
 // STATUS LOGIN PENGGUNA
 onAuthStateChanged(auth, async (user) => {
