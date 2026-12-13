@@ -907,18 +907,16 @@ function updateStatus(index) {
 }
 
 
-// HALAMAN SEBELUMNYA
 
-nextButton.addEventListener("click", function() {
+ // HALAMAN SEBELUMNYA
+prevButton.addEventListener("click", function() {
 
   if (readerMode === "book" && pageFlip) {
-    pageFlip.flipNext();
+    pageFlip.flipPrev();
 
   } else if (readerMode === "scroll") {
-
     const current = Number(pageNumber.value);
-    scrollToPage(current);
-
+    scrollToPage(current - 2);
   }
 
 });
@@ -927,11 +925,16 @@ nextButton.addEventListener("click", function() {
 // HALAMAN BERIKUTNYA
 nextButton.addEventListener("click", function() {
 
-  if (pageFlip) {
+  if (readerMode === "book" && pageFlip) {
     pageFlip.flipNext();
+
+  } else if (readerMode === "scroll") {
+    const current = Number(pageNumber.value);
+    scrollToPage(current);
   }
 
 });
+
 
 
 // LANGSUNG KE HALAMAN
