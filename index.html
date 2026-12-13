@@ -646,6 +646,311 @@ body.light-mode .app-header {
     padding: 25px 12px !important;
   }
   }
+  
+/* =================================
+   RAFLI BOOK - PREMIUM GOLD HOME
+================================= */
+
+.welcome-home {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 90vh;
+  margin: auto;
+  padding: 55px 25px 100px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #202020 0%, #090909 65%, #000 100%);
+}
+
+/* DEKORASI EMAS */
+
+.welcome-home::before,
+.welcome-home::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 90px;
+  border: 9px solid #d99b18;
+  border-left: none;
+  border-right: none;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  opacity: .85;
+  pointer-events: none;
+}
+
+.welcome-home::before {
+  top: -45px;
+  left: -100px;
+}
+
+.welcome-home::after {
+  bottom: -45px;
+  right: -100px;
+}
+
+/* LOGO DAN JUDUL */
+
+.welcome-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-logo {
+  width: 155px;
+  min-width: 155px;
+  height: 155px;
+  border: 5px solid #eeb52c;
+  border-radius: 30px;
+  box-shadow: 0 0 18px #ffb900;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg,#252525,#000);
+}
+
+.brand-letter {
+  font-size: 65px;
+  line-height: 1;
+  font-weight: bold;
+  color: #ffdc75;
+}
+
+.brand-book {
+  font-size: 32px;
+}
+
+.brand-name {
+  color: #ffdc75;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand-divider {
+  height: 145px;
+  width: 4px;
+  background: linear-gradient(
+    transparent,
+    #ffcc39,
+    #fff1a0,
+    #ffcc39,
+    transparent
+  );
+}
+
+.brand-heading h2 {
+  color: #ffdc75;
+  font-size: clamp(20px, 4vw, 43px);
+  margin: 0 0 5px;
+}
+
+.brand-heading h1 {
+  color: #ffc52f;
+  font-size: clamp(30px, 5.5vw, 65px);
+  margin: 0;
+  font-weight: bold;
+  text-shadow: 0 0 12px #c78a14;
+}
+
+/* GARIS EMAS DAN IKON BUKU */
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 30px auto 15px;
+  max-width: 850px;
+}
+
+.gold-divider span {
+  flex: 1;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffbd25,
+    #fff1a0,
+    #ffbd25
+  );
+  box-shadow: 0 0 12px #ffbd25;
+}
+
+.gold-divider b {
+  font-size: 42px;
+}
+
+/* DESKRIPSI */
+
+.welcome-description {
+  color: #fff;
+  font-size: clamp(19px, 3vw, 34px);
+  line-height: 1.5;
+  max-width: 850px;
+  margin: 15px auto 55px;
+}
+
+/* KARTU PERPUSTAKAAN */
+
+.library-card {
+  position: relative;
+  z-index: 1;
+  max-width: 950px;
+  margin: auto;
+  padding: 45px 20px;
+  border: 4px solid #eeb52c;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    #222222,
+    #101010,
+    #191919
+  );
+  box-shadow:
+    0 0 15px #d99b18,
+    inset 0 0 20px #ffffff08;
+}
+
+.library-card h2 {
+  color: #ffdc75;
+  font-size: clamp(25px, 4vw, 43px);
+  margin: 5px 0 25px;
+}
+
+.library-card p {
+  color: white;
+  font-size: clamp(18px, 3vw, 30px);
+  margin-bottom: 45px;
+}
+
+/* TOMBOL MULAI MEMBACA */
+
+.start-reading {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 55%;
+  padding: 20px 35px;
+  border: 5px solid #f5bd30;
+  border-radius: 60px;
+  background: linear-gradient(145deg,#111,#000);
+  color: white;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: bold;
+  box-shadow:
+    0 0 15px #ffbd25,
+    inset 0 0 12px #ffffff10;
+  transition: .3s;
+}
+
+.start-reading:hover {
+  background: #33240a;
+  box-shadow: 0 0 25px #ffbd25;
+  transform: scale(1.03);
+}
+
+/* MODE SIANG */
+
+body.light-mode .welcome-home {
+  background: #f1f1f1;
+}
+
+body.light-mode .welcome-description,
+body.light-mode .library-card p {
+  color: #222;
+}
+
+body.light-mode .library-card {
+  background: linear-gradient(145deg,#fff,#eeeeee);
+}
+
+/* TAMPILAN HP */
+
+@media(max-width:600px) {
+
+  .welcome-home {
+    min-height: 90vh;
+    padding: 35px 15px 75px;
+  }
+
+  .welcome-brand {
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 95px;
+    min-width: 95px;
+    height: 105px;
+    border-radius: 20px;
+  }
+
+  .brand-letter {
+    font-size: 43px;
+  }
+
+  .brand-book {
+    font-size: 22px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .brand-divider {
+    height: 100px;
+  }
+
+  .brand-heading h2 {
+    font-size: 19px;
+  }
+
+  .brand-heading h1 {
+    font-size: 27px;
+  }
+
+  .gold-divider {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .gold-divider b {
+    font-size: 30px;
+  }
+
+  .welcome-description {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+
+  .library-card {
+    padding: 30px 12px;
+    border-radius: 22px;
+  }
+
+  .library-card h2 {
+    font-size: 24px;
+  }
+
+  .library-card p {
+    font-size: 18px;
+    margin-bottom: 35px;
+  }
+
+  .start-reading {
+    min-width: 85%;
+    padding: 17px 12px;
+    font-size: 19px;
+    border-width: 4px;
+  }
+}
+
 </style>
 </head>
 
@@ -688,41 +993,53 @@ body.light-mode .app-header {
 </div>
 
 <div id="app" style="display:none;"> 
-<!-- BERANDA RAFLI BOOK -->
-<div id="homePanel" style="
-  padding:25px 15px;
-  text-align:center;
-  max-width:700px;
-  margin:auto;
-">
+<!-- BERANDA PREMIUM RAFLI BOOK -->
+<div id="homePanel" class="welcome-home">
 
-  <h2 style="color:#d7b77b;">
-    Selamat Datang di RAFLI BOOK
-  </h2>
+  <div class="welcome-brand">
 
-  <p>
-    Perpustakaan digital untuk pengalaman membaca yang nyaman.
+    <div class="brand-logo">
+      <div class="brand-letter">R</div>
+      <div class="brand-book">📖</div>
+      <div class="brand-name">RAFBOOK</div>
+    </div>
+
+    <div class="brand-divider"></div>
+
+    <div class="brand-heading">
+      <h2>Selamat Datang di</h2>
+      <h1>RAFLI BOOK</h1>
+    </div>
+
+  </div>
+
+  <div class="gold-divider">
+    <span></span>
+    <b>📖</b>
+    <span></span>
+  </div>
+
+  <p class="welcome-description">
+    Perpustakaan digital untuk pengalaman
+    membaca yang nyaman.
   </p>
 
-  <div style="
-    background:#202020;
-    padding:20px;
-    margin:15px 0;
-    border-radius:12px;
-    border:1px solid #b38b50;
-  ">
-    <h3 style="color:#d7b77b;">
-      📚 Perpustakaan Saya
-    </h3>
+  <div class="library-card">
 
-    <p>Buka dan baca dokumen PDF milikmu.</p>
+    <h2>📖 Perpustakaan Saya</h2>
 
-    <button id="startReadingBtn">
-      Mulai Membaca
+    <p>
+      Buka dan baca dokumen PDF milikmu.
+    </p>
+
+    <button id="startReadingBtn" class="start-reading">
+      📖 &nbsp; Mulai Membaca
     </button>
+
   </div>
 
 </div>
+
 
 <div id="readerPanel" 
   style="display:none;">
