@@ -622,26 +622,19 @@ const renderingPages = new Map();
 
 
 // MEMBUKA FILE PDF
-const file = event.target.files[0];
+fileInput.addEventListener("change", async function(event) {
 
-if (!file) return;
+  const file = event.target.files[0];
 
-// Identitas lokal dokumen untuk Bookmark
-currentBookKey = "rafliBookBookmark_" +
-  file.name + "_" +
-  file.size + "_" +
-  file.lastModified;
+  if (!file) return;
 
-try {
-  bookmarks = JSON.parse(
-    localStorage.getItem(currentBookKey) || "[]"
-  );
-} catch (error) {
-  bookmarks = [];
-}
-(!file) r if (file.type !== "application/pdf" &&
-      file.name.toLowerCase().endsWith(".pdf")) {
+  // Memastikan file yang dipilih adalah PDF
+  if (
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ) {
     alert("Pilih file PDF yang benar.");
+    fileInput.value = "";
     return;
   }
 
@@ -650,6 +643,7 @@ try {
     loading.style.display = "block";
     loading.textContent = "Sedang membuka buku...";
 
+    // Menghentikan pembaca buku sebelumnya
     if (pageFlip) {
       pageFlip.destroy();
       pageFlip = null;
@@ -662,31 +656,64 @@ try {
 
     pdfDocument = null;
 
+    // Membaca PDF di perangkat pengguna
     const buffer = await file.arrayBuffer();
 
+    // Membuat identitas dokumen berupa hash lokal
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      buffer
+    );
+
+    const hash = Array.from(new Uint8Array(digest))
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    // Kunci Bookmark tidak menggunakan nama file
+    currentBookKey = "rafliBookBookmark_" + hash;
+
+    // Memuat Bookmark dari perangkat pengguna
+    try {
+      bookmarks = JSON.parse(
+        localStorage.getItem(currentBookKey) || "[]"
+      );
+
+      if (!Array.isArray(bookmarks)) {
+        bookmarks = [];
+      }
+
+    } catch (error) {
+      bookmarks = [];
+    }
+
+    // Membuka dokumen menggunakan PDF.js
     pdfDocument = await pdfjsLib.getDocument({
-  data: new Uint8Array(buffer),
-  isEvalSupported: false
-}).promise;
+      data: new Uint8Array(buffer),
+      isEvalSupported: false
+    }).promise;
 
     total = pdfDocument.numPages;
 
+    // Membuat tampilan buku
     await createBook();
 
     loading.style.display = "none";
 
-  } catch(error) {
+  } catch (error) {
 
-    console.error(error);
+    console.error("Kesalahan membuka PDF:", error);
 
     loading.textContent =
-      "Gagal membuka PDF. Periksa file dan koneksi internet.";
+      "Gagal membuka PDF. Silakan coba kembali.";
 
     alert("PDF tidak dapat dibuka.");
 
   }
 
 });
+
+    
+
     
 // MEMBUAT HALAMAN BUKU ATAU GESER KE BAWAH
 async function createBook() {
