@@ -658,7 +658,9 @@ async function createBook() {
 
   bookElement.innerHTML = "";
   bookElement.classList.remove("vertical-mode");
-
+  
+renderedPages.clear();
+renderingPages.clear();
   // Buat wadah setiap halaman PDF
   for (let i = 0; i < total; i++) {
     const page = document.createElement("div");
