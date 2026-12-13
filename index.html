@@ -881,17 +881,26 @@ startReadingBtn.addEventListener("click", function() {
 // STATUS LOGIN PENGGUNA
 onAuthStateChanged(auth, async (user) => {
 
-  if (user) {
+  if (user.emailVerified) {
 
-    try {
-      await reload(user);
+    authPanel.style.display = "none";
+    appArea.style.display = "block";
 
-      if (user.emailVerified) {
+    logoutBtn.hidden = false;
 
-        authPanel.style.display = "none";
-        appArea.style.display = "block";
+    authMessage.textContent = "";
 
-        authMessage.textContent = "";
+} else {
+
+    logoutBtn.hidden = true;
+
+    authPanel.style.display = "block";
+    appArea.style.display = "none";
+
+    authMessage.textContent =
+      "Silakan verifikasi email sebelum membaca PDF.";
+
+  }
 
       } else {
 
