@@ -1809,7 +1809,6 @@ registerBtn.addEventListener("click", async () => {
 
 });
 
-
 // MASUK KE AKUN
 loginBtn.addEventListener("click", async () => {
 
@@ -1882,34 +1881,7 @@ logoutBtn.addEventListener("click", async () => {
   }
 
 });
-// =================================
-// FITUR MODE MALAM DAN MODE SIANG
-// =================================
-
-const themeToggle = document.getElementById("themeToggle");
-
-// Memuat tema yang tersimpan
-const savedTheme = localStorage.getItem("rafliBookTheme");
-
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    themeToggle.textContent = "🌙 Mode Malam";
-} else {
-    themeToggle.textContent = "☀️ Mode Siang";
-}
-
-// Mengganti tema ketika tombol ditekan
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
-
-    if (document.body.classList.contains("light-mode")) {
-        localStorage.setItem("rafliBookTheme", "light");
-        themeToggle.textContent = "🌙 Mode Malam";
-    } else {
-        localStorage.setItem("rafliBookTheme", "dark");
-        themeToggle.textContent = "☀️ Mode Siang";
-    }
-});
+  
 </script>
 
 </body>
