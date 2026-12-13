@@ -643,82 +643,149 @@ fileInput.addEventListener("change", async function(event) {
 
 
 // MEMBUAT HALAMAN BUKU
+    
+// MEMBUAT HALAMAN BUKU ATAU GESER KE BAWAH
 async function createBook() {
 
+  if (pageFlip) {
+    pageFlip.destroy();
+    pageFlip = null;
+  }
+
+  if (pageObserver) {
+    pageObserver.disconnect();
+    pageObserver = null;
+  }
+
   bookElement.innerHTML = "";
+  bookElement.classList.remove("vertical-mode");
 
+  // Buat wadah setiap halaman PDF
   for (let i = 0; i < total; i++) {
-
     const page = document.createElement("div");
-
     page.className = "page";
 
     const canvas = document.createElement("canvas");
-
     canvas.dataset.page = i + 1;
 
     page.appendChild(canvas);
-
     bookElement.appendChild(page);
-
   }
 
-  // Render beberapa halaman pertama terlebih dahulu
-  const initialPages = Math.min(total, 4);
+  if (readerMode === "scroll") {
 
-  for (let i = 0; i < initialPages; i++) {
-    await renderPage(i);
-  }
+    // MODE GESER KE BAWAH
+    bookElement.classList.add("vertical-mode");
 
-  pageFlip = new St.PageFlip(
-    bookElement,
-    {
-      width: 520,
-      height: 780,
-      size: "stretch",
+    await renderPage(0);
 
-      minWidth: 280,
-      maxWidth: 650,
+    if ("IntersectionObserver" in window) {
 
-      minHeight: 420,
-      maxHeight: 900,
+      pageObserver = new IntersectionObserver((entries) => {
 
-      showCover: true,
-      usePortrait: true,
-      mobileScrollSupport: false,
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const index = Number(
+              entry.target.querySelector("canvas").dataset.page
+            ) - 1;
 
-      flippingTime: 800,
+            renderPage(index);
+          }
+        });
 
-      drawShadow: true,
-      maxShadowOpacity: 0.5,
+      }, {
+        root: bookElement,
+        rootMargin: "500px 0px",
+        threshold: 0.01
+      });
 
-      autoSize: true,
-      startPage: 0
-    }
-  );
+      bookElement.querySelectorAll(".page").forEach(page => {
+        pageObserver.observe(page);
+      });
 
-  const pages = bookElement.querySelectorAll(".page");
+    } else {
 
-  pageFlip.loadFromHTML(pages);
-
-  pageFlip.on("flip", function(event) {
-
-    const current = event.data;
-
-    updateStatus(current);
-
-    // Siapkan halaman di sekitar halaman yang sedang dibaca
-    for (let i = current - 2; i <= current + 3; i++) {
-
-      if (i >= 0 && i < total) {
-        renderPage(i);
+      // Cadangan untuk browser tanpa IntersectionObserver
+      for (let i = 1; i < total; i++) {
+        await renderPage(i);
       }
 
     }
 
-  });
+    bookElement.onscroll = function() {
 
-  updateStatus(0);
+      const pages = bookElement.querySelectorAll(".page");
+      let current = 0;
+      let smallestDistance = Infinity;
+
+      pages.forEach((page, index) => {
+        const distance = Math.abs(
+          page.getBoundingClientRect().top -
+          bookElement.getBoundingClientRect().top
+        );
+
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          current = index;
+        }
+      });
+
+      updateStatus(current);
+    };
+
+    updateStatus(0);
+
+  } else {
+
+    // MODE BUKA BUKU
+    bookElement.onscroll = null;
+
+    const initialPages = Math.min(total, 4);
+
+    for (let i = 0; i < initialPages; i++) {
+      await renderPage(i);
+    }
+
+    pageFlip = new St.PageFlip(
+      bookElement,
+      {
+        width: 520,
+        height: 780,
+        size: "stretch",
+        minWidth: 280,
+        maxWidth: 650,
+        minHeight: 420,
+        maxHeight: 900,
+        showCover: true,
+        usePortrait: true,
+        mobileScrollSupport: false,
+        flippingTime: 800,
+        drawShadow: true,
+        maxShadowOpacity: 0.5,
+        autoSize: true,
+        startPage: 0
+      }
+    );
+
+    const pages = bookElement.querySelectorAll(".page");
+
+    pageFlip.loadFromHTML(pages);
+
+    pageFlip.on("flip", function(event) {
+
+      const current = event.data;
+      updateStatus(current);
+
+      for (let i = current - 2; i <= current + 3; i++) {
+        if (i >= 0 && i < total) {
+          renderPage(i);
+        }
+      }
+
+    });
+
+    updateStatus(0);
+  }
 
   prevButton.disabled = false;
   nextButton.disabled = false;
@@ -733,7 +800,6 @@ async function createBook() {
   totalPages.textContent = "/ " + total;
 
 }
-
 
 // MERENDER HALAMAN ASLI PDF
 async function renderPage(index) {
