@@ -278,6 +278,55 @@ body.light-mode .page-control input {
     border: 1px solid #bbbbbb;
 }
 
+/* =================================
+   MODE MEMBACA GESER KE BAWAH
+================================= */
+
+#book.vertical-mode {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: 72vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  margin: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+#book.vertical-mode .page {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  min-height: 200px;
+  margin: 0 auto 18px;
+  background: white;
+  box-shadow: 0 2px 12px #0008;
+}
+
+#book.vertical-mode .page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+body.light-mode #book.vertical-mode {
+  background: #e8e8e8;
+}
+
+@media(max-width:600px) {
+  #book.vertical-mode {
+    height: 65vh;
+    padding: 5px;
+  }
+
+  #book.vertical-mode .page {
+    margin-bottom: 12px;
+  }
+}
+
 </style>
 </head>
 
@@ -371,6 +420,16 @@ body.light-mode .page-control input {
     <p>🔍 Pengaturan zoom</p>
     <p>📱 Tampilan ramah HP</p>
   </div>
+
+<div class="toolbar">
+  <button id="bookModeBtn" type="button">
+    📖 Buka Buku
+  </button>
+
+  <button id="scrollModeBtn" type="button">
+    📜 Geser ke Bawah
+  </button>
+</div>
 
 </div><div id="readerPanel" style="display:none;">
 <div class="toolbar">
