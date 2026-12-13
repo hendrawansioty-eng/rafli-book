@@ -571,10 +571,15 @@ const goPage = document.getElementById("goPage");
 const zoomIn = document.getElementById("zoomIn");
 const zoomOut = document.getElementById("zoomOut");
 
+
 let pdfDocument = null;
 let pageFlip = null;
 let total = 0;
 let zoom = 1;
+
+let readerMode = "book";
+let pageObserver = null;
+
 
 const renderedPages = new Set();
 const renderingPages = new Map();
