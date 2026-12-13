@@ -893,6 +893,9 @@ onAuthStateChanged(auth, async (user) => {
         authPanel.style.display = "none";
         appArea.style.display = "block";
 
+        homePanel.style.display = "block";
+        readerPanel.style.display = "none";
+
         logoutBtn.hidden = false;
 
         authMessage.textContent = "";
