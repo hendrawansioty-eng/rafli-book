@@ -327,6 +327,191 @@ body.light-mode #book.vertical-mode {
   }
 }
 
+/* =====================================
+   RAFLi BOOK - MODERN PREMIUM DESIGN
+===================================== */
+
+body {
+  background: #080a0e;
+  color: #ffffff;
+  font-family: Georgia, serif;
+}
+
+header {
+  background: #080a0e;
+  border-bottom: 2px solid #d7b77b;
+  padding: 18px 12px;
+}
+
+header h2 {
+  color: #d7b77b;
+  font-size: 27px;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #c6c6c6;
+  font-size: 12px;
+}
+
+button, .file-label {
+  background: linear-gradient(145deg, #292d34, #11151b);
+  color: #ffffff;
+  border: 1px solid #515966;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px #0008;
+}
+
+button:disabled {
+  opacity: .35;
+}
+
+/* AREA PEMBACA */
+
+#readerPanel {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 8px 10px 20px;
+}
+
+#book {
+  width: 100%;
+  max-width: 950px;
+  height: 68vh;
+  margin: auto;
+}
+
+.book-area {
+  min-height: auto;
+  padding: 8px 2px;
+  background: #080a0e;
+}
+
+.page {
+  border-radius: 5px;
+  overflow: hidden;
+  background: white;
+}
+
+/* STATUS HALAMAN */
+
+.status {
+  color: #d7b77b;
+  font-size: 14px;
+  padding: 8px;
+}
+
+#progress {
+  height: 5px;
+  background: #333943;
+}
+
+#progressBar {
+  background: linear-gradient(90deg, #d7b77b, #f5d78f);
+}
+
+/* NAVIGASI */
+
+.page-control {
+  flex-wrap: wrap;
+  background: #11151b;
+  border-radius: 14px;
+  margin: 10px 0;
+}
+
+.page-control input {
+  background: #252a32;
+  color: white;
+  border: 1px solid #777;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* BOOKMARK */
+
+#bookmarkList {
+  background: #151a21 !important;
+  border: 1px solid #b38b50 !important;
+  color: white;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+  gap: 9px;
+  padding: 12px 5px;
+}
+
+.info {
+  color: #c2b9aa;
+  line-height: 1.8;
+  padding: 20px 8px;
+}
+
+/* MODE SIANG */
+
+body.light-mode {
+  background: #f1f2f4;
+  color: #222;
+}
+
+body.light-mode #readerPanel,
+body.light-mode .book-area {
+  background: #f1f2f4;
+}
+
+body.light-mode .page-control {
+  background: #e5e5e5;
+}
+
+body.light-mode .page-control input {
+  background: white;
+  color: #222;
+}
+
+/* TAMPILAN HP */
+
+@media(max-width:600px) {
+
+  header {
+    padding: 14px 5px;
+  }
+
+  header h2 {
+    font-size: 23px;
+  }
+
+  #readerPanel {
+    padding: 5px;
+  }
+
+  #book {
+    height: 62vh;
+  }
+
+  .toolbar {
+    gap: 6px;
+    padding: 9px 3px;
+  }
+
+  button, .file-label {
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  .page-control {
+    gap: 7px;
+  }
+
+  .info {
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 
