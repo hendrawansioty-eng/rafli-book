@@ -640,9 +640,6 @@ fileInput.addEventListener("change", async function(event) {
   }
 
 });
-
-
-// MEMBUAT HALAMAN BUKU
     
 // MEMBUAT HALAMAN BUKU ATAU GESER KE BAWAH
 async function createBook() {
@@ -800,6 +797,28 @@ async function createBook() {
   totalPages.textContent = "/ " + total;
 
 }
+
+// PILIH MODEL MEMBACA
+const bookModeBtn = document.getElementById("bookModeBtn");
+const scrollModeBtn = document.getElementById("scrollModeBtn");
+
+bookModeBtn.addEventListener("click", async function() {
+
+  if (readerMode === "book" || !pdfDocument) return;
+
+  readerMode = "book";
+  await createBook();
+
+});
+
+scrollModeBtn.addEventListener("click", async function() {
+
+  if (readerMode === "scroll" || !pdfDocument) return;
+
+  readerMode = "scroll";
+  await createBook();
+
+});
 
 // MERENDER HALAMAN ASLI PDF
 async function renderPage(index) {
