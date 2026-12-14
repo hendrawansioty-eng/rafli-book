@@ -1542,117 +1542,6 @@ body {
       📖 &nbsp; Mulai Membaca
     </button>
     </div>
-
-</div>
-
-<div id="readerPanel" style="display:none;">
-
-<!-- TOOLBAR PEMBACA PDF -->
-<div class="toolbar">
-
-  <label class="file-label" for="pdfFile">
-    📂 Pilih File PDF
-  </label>
-
-  <input
-    type="file"
-    id="pdfFile"
-    accept="application/pdf"
-  >
-
-  <button id="bookModeBtn" type="button">
-    📖 Buka Buku
-  </button>
-
-  <button id="scrollModeBtn" type="button">
-    📜 Geser ke Bawah
-  </button>
-
-  <button id="prev" type="button" disabled>
-    ◀ Sebelumnya
-  </button>
-
-  <button id="next" type="button" disabled>
-    Berikutnya ▶
-  </button>
-
-  <button id="fullscreen" type="button">
-    ⛶ Layar Penuh
-  </button>
-
-</div>
-
-<div id="loading">
-  Pilih file PDF untuk mulai membaca.
-</div>
-
-<div class="book-area">
-  <div id="book"></div>
-</div>
-
-<div class="status" id="pageStatus">
-  Belum ada buku dibuka
-</div>
-
-<div id="progress">
-  <div id="progressBar"></div>
-</div>
-
-<div class="page-control">
-
-  <span>Halaman:</span>
-
-  <input
-    type="number"
-    id="pageNumber"
-    min="1"
-    value="1"
-    disabled
-  >
-
-  <span id="totalPages">/ 0</span>
-
-  <button id="goPage" disabled>
-    Buka
-  </button>
-
-</div>
-<!-- FITUR BOOKMARK -->
-<div class="toolbar">
-  <button id="bookmarkBtn" disabled>
-    🔖 Tandai Halaman
-  </button>
-
-  <button id="showBookmarksBtn" disabled>
-    📚 Lihat Bookmark
-  </button>
-</div>
-
-<div id="bookmarkList" style="
-  max-width:500px;
-  margin:10px auto;
-  padding:12px;
-  background:#202020;
-  border:1px solid #b38b50;
-  border-radius:10px;
-  display:none;
-  color:white;
-">
-  <h3>🔖 Halaman Tersimpan</h3>
-  <div id="bookmarkItems"></div>
-</div>
-<div class="toolbar">
-  <button id="zoomOut" disabled>− Zoom</button>
-  <button id="zoomIn" disabled>+ Zoom</button>
-</div>
-
-<div class="info">
-  RAFBOOK
-  <br>
-  Membaca lebih nyaman, kapan saja dan di mana saja.
-</div>
-
-</div>
 </div>
   
 <script type="module">
@@ -1661,7 +1550,7 @@ body {
 // =================================
 
 const bookmarkBtn = document.getElementById("bookmarkBtn");
-const showBookmarksBtn = document.getElementById("showBookmarksBtn");
+const boomarksBtn = document.getElementById("showBookmarksBtn");
 const bookmarkList = document.getElementById("bookmarkList");
 const bookmarkItems = document.getElementById("bookmarkItems");
 
