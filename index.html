@@ -1541,13 +1541,46 @@ body {
     <button id="startReadingBtn" class="start-reading">
       📖 &nbsp; Mulai Membaca
     </button>
-  </div>
-
-  </div>
+    </div>
 
 </div>
 
 <div id="readerPanel" style="display:none;">
+
+<!-- TOOLBAR PEMBACA PDF -->
+<div class="toolbar">
+
+  <label class="file-label" for="pdfFile">
+    📂 Pilih File PDF
+  </label>
+
+  <input
+    type="file"
+    id="pdfFile"
+    accept="application/pdf"
+  >
+
+  <button id="bookModeBtn" type="button">
+    📖 Buka Buku
+  </button>
+
+  <button id="scrollModeBtn" type="button">
+    📜 Geser ke Bawah
+  </button>
+
+  <button id="prev" type="button" disabled>
+    ◀ Sebelumnya
+  </button>
+
+  <button id="next" type="button" disabled>
+    Berikutnya ▶
+  </button>
+
+  <button id="fullscreen" type="button">
+    ⛶ Layar Penuh
+  </button>
+
+</div>
 
 <div id="loading">
   Pilih file PDF untuk mulai membaca.
