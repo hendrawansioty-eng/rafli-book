@@ -909,6 +909,288 @@ body.light-mode .library-card {
     object-fit: contain;
     display: block;
   }
+/* ==================================
+   RAFBOOK VERSION 1 - LOGIN GOLD
+================================== */
+
+.login-screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at top, #29200e, #080808 65%);
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* LOGO */
+
+.login-logo {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 15px;
+}
+
+.login-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* PANEL LOGIN */
+
+.login-card {
+  padding: 20px 35px 30px;
+  background: rgba(0,0,0,.94);
+  border: 4px solid #eab52b;
+  border-radius: 35px;
+  box-shadow:
+    0 0 12px #ffbd32,
+    0 0 30px #b77b0b,
+    inset 0 0 20px #ffffff08;
+}
+
+/* TAGLINE */
+
+.login-tagline {
+  font-size: 22px;
+  color: #eeeeee;
+  margin: 0 0 12px;
+  font-weight: bold;
+}
+
+/* PEMISAH EMAS */
+
+.login-divider,
+.login-or,
+.login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.login-divider {
+  margin: 12px 0 22px;
+}
+
+.login-divider span,
+.login-or span,
+.login-footer span {
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffbd25,
+    #fff0a0,
+    #ffbd25
+  );
+  box-shadow: 0 0 8px #ffbd25;
+}
+
+.login-divider b {
+  font-size: 40px;
+}
+
+/* INPUT */
+
+.login-input {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  height: 78px;
+  margin: 18px 0;
+  padding: 0 25px;
+  background: #252525;
+  border: 2px solid #777777;
+  border-radius: 25px;
+  box-shadow: inset 0 0 8px #000;
+}
+
+.login-input span {
+  font-size: 30px;
+  color: white;
+}
+
+.login-input input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 22px;
+  min-width: 0;
+}
+
+.login-input input::placeholder {
+  color: #aaaaaa;
+}
+
+.login-input:focus-within {
+  border-color: #ffca43;
+  box-shadow: 0 0 12px #e8ae24;
+}
+
+/* TOMBOL MASUK */
+
+.login-card .login-submit {
+  width: 100%;
+  height: 75px;
+  margin-top: 12px;
+  border: 2px solid #ffcc3d;
+  border-radius: 25px;
+  background: linear-gradient(
+    180deg,
+    #ffe27b,
+    #ffbd20,
+    #e69500
+  );
+  color: #080808;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: 0 0 12px #ffbd25;
+}
+
+/* PEMISAH ATAU */
+
+.login-or {
+  margin: 25px 0;
+  color: white;
+  font-size: 22px;
+}
+
+.login-or span {
+  background: linear-gradient(
+    90deg,
+    #444,
+    #ffffff,
+    #444
+  );
+  box-shadow: none;
+}
+
+/* DAFTAR AKUN */
+
+.login-card .register-submit {
+  width: 100%;
+  height: 72px;
+  border: 3px solid #ffcc39;
+  border-radius: 40px;
+  background: #080808;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  box-shadow: 0 0 10px #ffbd25;
+}
+
+/* KEAMANAN */
+
+.login-security {
+  margin: 25px 0 5px;
+  color: #eeeeee;
+  font-size: 17px;
+}
+
+.login-security strong {
+  color: #38e77b;
+}
+
+/* PESAN LOGIN */
+
+.login-message {
+  color: #ffca43;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* FOOTER */
+
+.login-footer {
+  margin: 30px auto 0;
+  max-width: 500px;
+  gap: 25px;
+}
+
+.login-footer b {
+  color: white;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+/* TAMPILAN HP */
+
+@media(max-width:600px) {
+
+  .login-screen {
+    padding: 20px 12px;
+  }
+
+  .login-logo {
+    width: 125px;
+    height: 125px;
+  }
+
+  .login-card {
+    padding: 18px 15px 23px;
+    border-width: 3px;
+    border-radius: 25px;
+  }
+
+  .login-tagline {
+    font-size: 15px;
+  }
+
+  .login-input {
+    height: 62px;
+    padding: 0 15px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .login-input span {
+    font-size: 23px;
+  }
+
+  .login-input input {
+    font-size: 17px;
+  }
+
+  .login-card .login-submit {
+    height: 62px;
+    font-size: 23px;
+  }
+
+  .login-card .register-submit {
+    height: 60px;
+    font-size: 20px;
+  }
+
+  .login-or {
+    margin: 20px 0;
+    font-size: 18px;
+  }
+
+  .login-security {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .login-footer b {
+    font-size: 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -989,7 +1271,6 @@ body.light-mode .library-card {
     </div>
 
 </div>
-
 
 <div id="app" style="display:none;"> 
 <!-- BERANDA PREMIUM RAFLI BOOK -->
