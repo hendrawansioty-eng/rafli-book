@@ -1846,6 +1846,19 @@ body {
     margin: 10px;
   }
 }
+ .app-logout {
+  display: block;
+  margin: 12px 15px 0 auto;
+  background: linear-gradient(145deg,#292929,#080808);
+  color: #ffe28a;
+  border: 1px solid #eeb52c;
+  border-radius: 25px;
+  padding: 10px 20px;
+}
+
+.app-logout[hidden] {
+  display: none;
+  }
   
 </style>
 </head>
@@ -1907,10 +1920,6 @@ body {
         👤+ Daftar Akun
       </button>
 
-      <button id="logoutBtn" type="button" hidden>
-        Keluar
-      </button>
-
       <p class="login-security">
         🛡️ Akun Anda aman dan dokumen Anda tetap
         <strong>pribadi</strong>
@@ -1930,6 +1939,14 @@ body {
 </div>
 
 <div id="app" style="display:none;"> 
+ <button
+  id="logoutBtn"
+  class="app-logout"
+  type="button"
+  hidden
+>
+  ↪ Keluar
+ </button> 
 <!-- BERANDA PREMIUM RAFLI BOOK -->
 <div id="homePanel" class="welcome-home">
 
@@ -1979,8 +1996,6 @@ body {
 <!-- =================================
      RAFBOOK - HALAMAN PEMBACA PDF
 ================================= -->
-
-<div id="readerPanel" style="display:none;">
 
   <div class="reader-layout">
 
