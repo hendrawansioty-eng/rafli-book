@@ -1116,6 +1116,306 @@ body.light-mode .library-card {
     font-size: 18px;
   }
 } 
+
+/* =====================================
+   RAFBOOK RESPONSIVE READER - BLACK GOLD
+===================================== */
+
+:root {
+  --gold: #e9b52e;
+  --gold-light: #ffe28a;
+  --black: #080808;
+  --panel: #151515;
+  --panel-light: #202020;
+  --white: #ffffff;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+#readerPanel {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 16px;
+}
+
+.reader-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 215px;
+  gap: 14px;
+  align-items: start;
+}
+
+.reader-sidebar,
+.reader-tools {
+  background: linear-gradient(145deg, #1d1d1d, #101010);
+  border: 1px solid #80601d;
+  border-radius: 16px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.reader-sidebar h3,
+.reader-tools h3 {
+  color: var(--gold-light);
+  font-size: 16px;
+  margin: 5px 0 16px;
+}
+
+.reader-main {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.reader-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 12px;
+  background: var(--panel);
+  border: 1px solid #70551d;
+  border-radius: 14px;
+}
+
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.reader-sidebar button,
+.reader-tools button,
+.reader-toolbar button,
+.reader-toolbar .file-label,
+.page-control button {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 10px;
+  background: linear-gradient(145deg, #292929, #111111);
+  color: white;
+  border: 1px solid #80601d;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reader-sidebar button:hover,
+.reader-tools button:hover,
+.reader-toolbar button:hover,
+.page-control button:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 10px #e9b52e55;
+}
+
+.reader-sidebar .file-label {
+  display: block;
+  text-align: center;
+  background: linear-gradient(145deg, #ffe28a, #d99a12);
+  color: #111;
+  border: none;
+}
+
+.reader-sidebar button:disabled,
+.reader-tools button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.reader-tools .tool-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #51401e;
+}
+
+.reader-tools .tool-section:last-child {
+  border-bottom: none;
+}
+
+.zoom-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.zoom-controls button {
+  width: 50%;
+  font-size: 18px;
+}
+
+.book-area {
+  width: 100%;
+  min-height: 60vh;
+  padding: 12px;
+  background: #050505;
+  border: 1px solid #73551b;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#book {
+  width: 100%;
+  max-width: 950px;
+  height: 68vh;
+  margin: auto;
+}
+
+.page-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px;
+  margin-top: 12px;
+  background: #171717;
+  border: 1px solid #70551d;
+  border-radius: 14px;
+}
+
+.page-control input {
+  width: 65px;
+  min-height: 42px;
+  background: #292929;
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+}
+
+.page-control button {
+  width: auto;
+  min-width: 85px;
+}
+
+.status {
+  color: var(--gold-light);
+}
+
+#progress {
+  width: 100%;
+  max-width: none;
+  height: 5px;
+  background: #333;
+  margin: 12px auto;
+}
+
+#progressBar {
+  background: linear-gradient(90deg, #b88619, #ffe28a);
+}
+
+#bookmarkList {
+  max-width: none !important;
+  margin-top: 12px !important;
+}
+
+.info {
+  color: #aaa;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .reader-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .reader-tools {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .reader-tools h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* HP */
+
+@media (max-width: 600px) {
+  #readerPanel {
+    padding: 9px;
+  }
+
+  .reader-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reader-sidebar,
+  .reader-main,
+  .reader-tools {
+    width: 100%;
+  }
+
+  .reader-sidebar {
+    padding: 12px;
+  }
+
+  .reader-sidebar h3 {
+    margin-bottom: 10px;
+  }
+
+  .reader-tools {
+    display: block;
+    padding: 12px;
+  }
+
+  .reader-tools h3 {
+    margin-bottom: 8px;
+  }
+
+  .reader-topbar {
+    padding: 10px;
+  }
+
+  .reader-toolbar {
+    gap: 7px;
+  }
+
+  .reader-toolbar button {
+    flex: 1 1 42%;
+    min-width: 0;
+  }
+
+  .book-area {
+    min-height: 48vh;
+    padding: 5px;
+  }
+
+  #book {
+    height: 58vh;
+  }
+
+  #book.vertical-mode {
+    height: 58vh;
+  }
+
+  .page-control {
+    gap: 7px;
+    padding: 10px 5px;
+  }
+
+  .page-control button {
+    min-width: 75px;
+  }
+
+  .reader-tools button,
+  .reader-sidebar button,
+  .reader-toolbar button,
+  .reader-toolbar .file-label {
+    min-height: 45px;
+    font-size: 12px;
+  }
+}
   
 </style>
 </head>
@@ -1245,43 +1545,6 @@ body.light-mode .library-card {
   </div>
 </div>
 
-<div id="readerPanel" 
-  style="display:none;">
-  
-<div class="toolbar">
-  <button id="bookModeBtn" type="button">
-    📖 Buka Buku
-  </button>
-
-  <button id="scrollModeBtn" type="button">
-    📜 Geser ke Bawah
-  </button>
-  
-</div>
-
-<div class="toolbar">
-
-  <label class="file-label" for="pdfFile">
-    📂 Buka PDF
-  </label>
-
-  <input
-    type="file"
-    id="pdfFile"
-    accept="application/pdf,.pdf"
-  >
-
-  <button id="prev" disabled>
-    ◀ Sebelumnya
-  </button>
-
-  <button id="next" disabled>
-    Berikutnya ▶
-  </button>
-
-  <button id="fullscreen">
-    ⛶ Layar Penuh
-  </button>
 
 </div>
 
