@@ -914,41 +914,82 @@ body.light-mode .library-card {
 
 <body>
   
-<!-- AREA LOGIN RAFLI BOOK -->
-<div id="authPanel" style="
-  max-width:420px;
-  margin:25px auto;
-  padding:22px;
-  background:#202020;
-  border:1px solid #b38b50;
-  border-radius:12px;
-  text-align:center;
-">
-  <h2 style="color:#d7b77b;">RAFLI BOOK</h2>
-  <p>Masuk atau buat akun untuk mulai membaca.</p>
+<!-- AREA LOGIN RAFBOOK -->
+<div id="authPanel" class="login-screen">
 
-  <input
-    type="email"
-    id="authEmail"
-    placeholder="Alamat email"
-    autocomplete="email"
-    style="width:100%;padding:12px;margin:8px 0;border-radius:6px;"
-  >
+  <div class="login-container">
 
-  <input
-    type="password"
-    id="authPassword"
-    placeholder="Kata sandi"
-    autocomplete="current-password"
-    style="width:100%;padding:12px;margin:8px 0;border-radius:6px;"
-  >
+    <div class="login-logo">
+      <img src="logo-rafli-book-final.png" alt="Logo Rafbook">
+    </div>
 
-  <button id="loginBtn" type="button">Masuk</button>
-  <button id="registerBtn" type="button">Daftar Akun</button>
-  <button id="logoutBtn" type="button" hidden>Keluar</button>
+    <div class="login-card">
 
-  <p id="authMessage" style="color:#d7b77b;"></p>
+      <p class="login-tagline">
+        Digital Library • Read Your Favorite Books
+      </p>
+
+      <div class="login-divider">
+        <span></span>
+        <b>📖</b>
+        <span></span>
+      </div>
+
+      <div class="login-input">
+        <span>✉</span>
+        <input
+          type="email"
+          id="authEmail"
+          placeholder="Alamat email"
+          autocomplete="email"
+        >
+      </div>
+
+      <div class="login-input">
+        <span>🔒</span>
+        <input
+          type="password"
+          id="authPassword"
+          placeholder="Kata sandi"
+          autocomplete="current-password"
+        >
+      </div>
+
+      <button id="loginBtn" class="login-submit" type="button">
+        ➜ Masuk
+      </button>
+
+      <div class="login-or">
+        <span></span>
+        atau
+        <span></span>
+      </div>
+
+      <button id="registerBtn" class="register-submit" type="button">
+        👤+ Daftar Akun
+      </button>
+
+      <button id="logoutBtn" type="button" hidden>
+        Keluar
+      </button>
+
+      <p class="login-security">
+        🛡️ Akun Anda aman dan dokumen Anda tetap
+        <strong>pribadi</strong>
+      </p>
+
+      <p id="authMessage" class="login-message"></p>
+
+    </div>
+
+    <div class="login-footer">
+      <span></span>
+      <b>Rafbook ©</b>
+      <span></span>
+    </div>
+
 </div>
+
 
 <div id="app" style="display:none;"> 
 <!-- BERANDA PREMIUM RAFLI BOOK -->
