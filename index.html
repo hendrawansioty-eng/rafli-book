@@ -1394,29 +1394,33 @@ const firebaseConfig = {
   messagingSenderId: "572509854152",
   appId: "1:572509854152:web:ad73683060e81f09fc88fd"
 };
-
 // HUBUNGKAN FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 // PERTAHANKAN SESI LOGIN
-await setPersistence(auth, browserLocalPersistence); 
+try {
+    await setPersistence(auth, browserLocalPersistence);
+} catch (error) {
+    console.error("Gagal mengatur sesi login:", error);
+} 
 // MEMUAT LIBRARY PDF.JS
 const pdfjsLib = window.pdfjsLib;
 
 if (!pdfjsLib) {
-    throw new Error("PDF.js gagal dimuat.");
+    console.error("PDF.js gagal dimuat.");
 }
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
+if (pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
 // MEMUAT LIBRARY PAGEFLIP
 const St = window.St;
 
 if (!St || !St.PageFlip) {
-    throw new Error("PageFlip gagal dimuat.");
-}
+    console.error("PageFlip gagal dimuat.");
+  }
 
 const fileInput = document.getElementById("pdfFile");
 const bookElement = document.getElementById("book");
@@ -1497,7 +1501,9 @@ fileInput.addEventListener("change", async function(event) {
     pdfDocument = null;
 
     const buffer = await file.arrayBuffer();
-
+if (!pdfjsLib) {
+    throw new Error("PDF.js belum berhasil dimuat.");
+  }
     pdfDocument = await pdfjsLib.getDocument({
       data: new Uint8Array(buffer),
       isEvalSupported: false
@@ -1630,7 +1636,9 @@ renderingPages.clear();
     for (let i = 0; i < initialPages; i++) {
       await renderPage(i);
     }
-
+    if (!St || !St.PageFlip) {
+    throw new Error("Fitur buka buku belum tersedia. Periksa koneksi internet.");
+  }
     pageFlip = new St.PageFlip(
       bookElement,
       {
@@ -1949,15 +1957,21 @@ const startReadingBtn = document.getElementById("startReadingBtn");
 const homePanel = document.getElementById("homePanel");
 const readerPanel = document.getElementById("readerPanel");
 
-startReadingBtn.addEventListener("click", function() {
-    homePanel.style.display = "none";
-    readerPanel.style.display = "block";
+if (startReadingBtn && homePanel && readerPanel) {
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    startReadingBtn.addEventListener("click", function() {
+
+        homePanel.style.display = "none";
+        readerPanel.style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
     });
-});
+
+        }
 
 
 
