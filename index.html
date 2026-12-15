@@ -1559,6 +1559,106 @@ body.light-mode .reader-brand-text p {
     font-size: 19px;
   }
 }
+
+/* =====================================
+   AREA SERET PDF - PREMIUM BLACK GOLD
+===================================== */
+
+.pdf-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 125px;
+  margin-top: 12px;
+  padding: 15px 10px;
+  text-align: center;
+  color: #ffe28a;
+  background: linear-gradient(145deg, #211b0d, #090909);
+  border: 2px dashed #d7a52b;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.pdf-drop-zone .drop-icon {
+  font-size: 30px;
+}
+
+.pdf-drop-zone strong {
+  font-size: 13px;
+}
+
+.pdf-drop-zone small {
+  color: #c7b98f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pdf-drop-zone:hover,
+.pdf-drop-zone.drag-over {
+  background: linear-gradient(145deg, #49340c, #171006);
+  border-color: #ffe28a;
+  box-shadow: 0 0 15px #e9b52e66;
+}
+
+body.light-mode .pdf-drop-zone {
+  color: #765014;
+  background: #fff9e9;
+  border-color: #c89b36;
+}
+
+body.light-mode .pdf-drop-zone small {
+  color: #725f3e;
+}
+
+/* NOMOR HALAMAN DI SUDUT KANAN ATAS */
+
+.book-area {
+  position: relative;
+}
+
+#pageStatus {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  right: 15px;
+  width: auto;
+  padding: 9px 17px;
+  margin: 0;
+  color: #ffe28a;
+  background: linear-gradient(145deg, #24200f, #050505);
+  border: 1px solid #e9b52e;
+  border-radius: 25px;
+  box-shadow: 0 0 10px #e9b52e66;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+body.light-mode #pageStatus {
+  color: #65450d;
+  background: #fff9e9;
+  border-color: #c89b36;
+}
+
+@media (max-width: 600px) {
+  .pdf-drop-zone {
+    min-height: 90px;
+    padding: 10px;
+  }
+
+  .pdf-drop-zone .drop-icon {
+    font-size: 25px;
+  }
+
+  #pageStatus {
+    top: 8px;
+    right: 8px;
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+}
   
 </style>
 </head>
@@ -1730,135 +1830,43 @@ body.light-mode .reader-brand-text p {
 <!-- =================================
      RAFBOOK - HALAMAN PEMBACA PDF
 ================================= -->
-  <div class="reader-layout">
+  <div class="reader-layout"> 
+<!-- SIDEBAR KIRI -->
+<aside class="reader-sidebar">
 
-    <!-- SIDEBAR KIRI -->
-    <aside class="reader-sidebar">
+  <h3>📚 Perpustakaan</h3>
 
-      <h3>📚 Perpustakaan</h3>
+  <label for="pdfFile" class="file-label">
+    📂 Buka PDF
+  </label>
 
-      <label for="pdfFile" class="file-label">
-        📂 Buka PDF
-      </label>
+  <input
+    type="file"
+    id="pdfFile"
+    accept="application/pdf,.pdf"
+  >
 
-      <input
-        type="file"
-        id="pdfFile"
-        accept="application/pdf,.pdf"
-      >
+  <div
+    id="pdfDropZone"
+    class="pdf-drop-zone"
+    role="button"
+    tabindex="0"
+    aria-label="Seret PDF ke sini atau pilih file PDF"
+  >
+    <span class="drop-icon">📥</span>
+    <strong>Seret PDF ke Sini</strong>
+    <small>
+      Letakkan file PDF di area ini<br>
+      untuk membuka atau mengganti buku
+    </small>
+  </div>
 
-      <button id="bookModeBtn" type="button">
-        📖 Mode Buku
-      </button>
+  <button id="scrollModeBtn" type="button">
+    📜 Scroll Vertikal
+  </button>
 
-      <button id="scrollModeBtn" type="button">
-        📄 Geser ke Bawah
-      </button>
+</aside>
 
-    </aside>
-
-    <!-- AREA UTAMA -->
-    <main class="reader-main">
-
-      <div class="reader-topbar">
-        <strong>RAFBOOK READER</strong>
-
-        <button id="fullscreen" type="button">
-          ⛶ Layar Penuh
-        </button>
-      </div>
-
-      <div class="book-area">
-
-        <div id="loading" style="display:none;">
-          Sedang membuka buku...
-        </div>
-
-        <div id="book"></div>
-
-      </div>
-
-      <!-- PROGRESS -->
-      <div id="progress">
-        <div id="progressBar"></div>
-      </div>
-
-      <div class="status" id="pageStatus">
-        Belum ada PDF
-      </div>
-
-      <!-- NAVIGASI HALAMAN -->
-      <div class="page-control">
-
-        <button id="prev" type="button" disabled>
-          ❮ Sebelumnya
-        </button>
-
-        <input
-          type="number"
-          id="pageNumber"
-          min="1"
-          value="1"
-          disabled
-        >
-
-        <span id="totalPages">/ 0</span>
-
-        <button id="goPage" type="button" disabled>
-          Buka
-        </button>
-
-        <button id="next" type="button" disabled>
-          Berikutnya ❯
-        </button>
-
-      </div>
-
-    </main>
-
-    <!-- SIDEBAR KANAN -->
-    <aside class="reader-tools">
-
-      <h3>⚙️ Pengaturan</h3>
-
-      <div class="tool-section">
-
-        <p>Ukuran Halaman</p>
-
-        <div class="zoom-controls">
-
-          <button id="zoomOut" type="button" disabled>
-            −
-          </button>
-
-          <button id="zoomIn" type="button" disabled>
-            +
-          </button>
-
-        </div>
-
-      </div>
-
-      <div class="tool-section">
-
-        <p>Penanda Halaman</p>
-
-        <button id="bookmarkBtn" type="button" disabled>
-          🔖 Tandai Halaman
-        </button>
-
-        <button id="showBookmarksBtn" type="button" disabled>
-          📑 Daftar Bookmark
-        </button>
-
-        <div id="bookmarkList" style="display:none;">
-
-          <h4>Halaman Tersimpan</h4>
-
-          <div id="bookmarkItems"></div>
-      </div>
-
-    </aside>
 
   </div>
 
