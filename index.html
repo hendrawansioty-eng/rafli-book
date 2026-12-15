@@ -1952,9 +1952,7 @@ body.light-mode #pageStatus {
     ☀️ Mode Siang
   </button>
 
-  <button id="settingsBtn" type="button" title="Pengaturan">
-    ⚙️
-  </button>
+  
 
 </div>
 
@@ -1965,7 +1963,10 @@ body.light-mode #pageStatus {
 ================================= -->
   
 <div class="reader-layout">
-
+<aside class="reader-sidebar">
+  <h3>📚 Perpustakaan</h3>
+  <p>Pilih buku PDF untuk mulai membaca.</p>
+</aside>
   <!-- BAR INFORMASI PDF -->
   <div class="reader-topbar">
 
@@ -2546,7 +2547,6 @@ function updateStatus(index) {
 
 }
 
-
  // HALAMAN SEBELUMNYA
 prevButton.addEventListener("click", function() {
 
@@ -2559,7 +2559,6 @@ prevButton.addEventListener("click", function() {
   }
 
 });
-
 
 // HALAMAN BERIKUTNYA
 nextButton.addEventListener("click", function() {
@@ -2775,8 +2774,6 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
-
-
 // DAFTAR AKUN BARU
 registerBtn.addEventListener("click", async () => {
 
@@ -2919,17 +2916,6 @@ themeToggle.addEventListener("click", function() {
 
 updateThemeButton();
  
-// TOMBOL PINTAS MENU PENGATURAN
-const settingsBtn = document.getElementById("settingsBtn");
-const readerTools = document.querySelector(".reader-tools");
-
-settingsBtn.addEventListener("click", function() {
-  readerTools.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-});
-
 </script>
 
 </body>
