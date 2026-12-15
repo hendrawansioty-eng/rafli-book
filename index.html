@@ -2306,28 +2306,30 @@ renderingPages.clear();
 
 }
 
+
+
 // PILIH MODEL MEMBACA
-const bookModeBtn = document.getElementById("bookModeBtn");
 const scrollModeBtn = document.getElementById("scrollModeBtn");
-
-bookModeBtn.addEventListener("click", async function() {
-
-  if (readerMode === "book" || !pdfDocument) return;
-
-  readerMode = "book";
-  await createBook();
-
-});
 
 scrollModeBtn.addEventListener("click", async function() {
 
-  if (readerMode === "scroll" || !pdfDocument) return;
+  if (!pdfDocument) {
+    alert("Silakan buka PDF terlebih dahulu.");
+    return;
+  }
 
-  readerMode = "scroll";
+  if (readerMode === "book") {
+    readerMode = "scroll";
+    scrollModeBtn.textContent = "📖 Kembali ke Buka Buku";
+  } else {
+    readerMode = "book";
+    scrollModeBtn.textContent = "📜 Scroll Vertikal";
+  }
+
   await createBook();
 
 });
-  
+ 
 
 // MERENDER HALAMAN ASLI PDF
 async function renderPage(index) {
