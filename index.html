@@ -2244,6 +2244,177 @@ body.light-mode .bottom-tool {
     font-size: 19px;
   }
 }
+
+/* =====================================
+   RAFLI BOOK - PREMIUM READER DESIGN
+   HEADER DAN AREA BUKU
+===================================== */
+
+#readerPanel {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+#readerPanel .reader-header {
+  width: 100%;
+  min-height: 150px;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background:
+    linear-gradient(120deg,
+      #050505,
+      #17110a,
+      #050505);
+
+  border-bottom: 3px solid #ffbd25;
+
+  box-shadow:
+    0 4px 25px #ffbd2540;
+
+  box-sizing: border-box;
+}
+
+/* LOGO DAN BRAND */
+
+#readerPanel .reader-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+#readerPanel .reader-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+
+  border: 2px solid #ffbd25;
+  border-radius: 20px;
+
+  box-shadow:
+    0 0 12px #ffbd25,
+    0 0 25px #ffbd2555;
+}
+
+#readerPanel .reader-brand-text h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 5vw, 55px);
+  font-weight: bold;
+  color: white;
+  margin: 0;
+}
+
+#readerPanel .reader-brand-text p {
+  color: #e8d9bd;
+  font-family: Georgia, serif;
+  font-size: clamp(12px, 2vw, 22px);
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* AREA BUKU PDF */
+
+#readerPanel .book-area {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background:
+    linear-gradient(145deg,
+      #080808,
+      #17110a,
+      #080808);
+}
+
+#readerPanel #book {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto;
+
+  border: 3px solid #ffbd25;
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 12px #ffbd25,
+    0 0 30px #ffbd2540;
+
+  overflow: hidden;
+}
+
+#readerPanel #book .page canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* INFORMASI HALAMAN */
+
+#readerPanel #pageStatus {
+  border: 1px solid #ffbd25;
+  border-radius: 30px;
+
+  background: #111;
+  color: #ffe28a;
+
+  box-shadow:
+    0 0 12px #ffbd2540;
+
+  font-weight: bold;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 700px) {
+
+  #readerPanel {
+    padding: 8px;
+  }
+
+  #readerPanel .reader-header {
+    min-height: 110px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  #readerPanel .reader-brand {
+    gap: 10px;
+  }
+
+  #readerPanel .reader-logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 13px;
+  }
+
+  #readerPanel .reader-brand-text h2 {
+    font-size: clamp(19px, 5vw, 30px);
+  }
+
+  #readerPanel .reader-brand-text p {
+    font-size: 10px;
+  }
+
+  #readerPanel .book-area {
+    padding: 5px;
+  }
+
+  #readerPanel #book {
+    border-radius: 15px;
+  }
+}
   
 </style>
 </head>
