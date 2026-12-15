@@ -1834,6 +1834,245 @@ body.light-mode #pageStatus {
     max-width: none !important;
   }
 }
+/* =====================================
+   RAFLI BOOK - RESPONSIVE WEBSITE
+===================================== */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  min-width: 0;
+}
+
+#readerPanel {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.reader-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 220px)
+    minmax(0, 1fr)
+    minmax(180px, 215px);
+  gap: 14px;
+  align-items: start;
+}
+
+.reader-sidebar,
+.reader-main,
+.reader-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reader-main {
+  width: 100%;
+}
+
+.reader-sidebar,
+.reader-tools {
+  width: 100%;
+}
+
+/* TOMBOL PILIH DAN BUKA PDF */
+
+.pdf-select-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pdf-select-actions .file-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 43px;
+  padding: 9px 10px;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pdf-select-actions button {
+  width: auto;
+  min-height: 43px;
+  padding: 9px 13px;
+  white-space: nowrap;
+  font-size: 12px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffe28a, #d99a12);
+  color: #111;
+  border: none;
+}
+
+/* AREA BUKU */
+
+.book-area {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 12px !important;
+  overflow: hidden;
+}
+
+#book {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 320px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.reader-header {
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+
+  #readerPanel {
+    padding: 10px;
+  }
+
+  .reader-layout {
+    grid-template-columns: 175px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .reader-tools {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .reader-tools h3 {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* HP */
+
+@media (max-width: 700px) {
+
+  #readerPanel {
+    padding: 7px;
+  }
+
+  .reader-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reader-sidebar,
+  .reader-main,
+  .reader-tools {
+    width: 100%;
+  }
+
+  .reader-tools {
+    display: block;
+  }
+
+  .reader-header {
+    padding: 10px;
+  }
+
+  .reader-brand {
+    min-width: 0;
+  }
+
+  .reader-brand-text h2 {
+    font-size: 17px;
+  }
+
+  .reader-brand-text p {
+    font-size: 9px;
+  }
+
+  .reader-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .pdf-select-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  .pdf-select-actions .file-label,
+  .pdf-select-actions button {
+    min-height: 42px;
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .book-area {
+    padding: 5px !important;
+  }
+
+  #book {
+    min-height: 300px;
+  }
+
+  .page-control {
+    gap: 6px;
+    padding: 9px 5px;
+  }
+
+  .page-control button {
+    min-width: 70px;
+    font-size: 11px;
+  }
+
+}
+
+/* MODE SIANG */
+
+body.light-mode .reader-sidebar,
+body.light-mode .reader-tools,
+body.light-mode .reader-topbar,
+body.light-mode .page-control {
+  background: #ffffff;
+  color: #222222;
+  border-color: #d5b66d;
+}
+
+body.light-mode .reader-sidebar h3,
+body.light-mode .reader-tools h3 {
+  color: #946b24;
+}
+
+body.light-mode .reader-topbar {
+  border: 1px solid #d5b66d;
+  }
   
 </style>
 </head>
@@ -2008,13 +2247,17 @@ body.light-mode #pageStatus {
   <div class="reader-layout">
     
 <!-- SIDEBAR KIRI -->
-<aside class="reader-sidebar">
-
-  <h3>📚 Perpustakaan</h3>
+<div class="pdf-select-actions" id="pdfSelectActions">
 
   <label for="pdfFile" class="file-label">
-    📂 Buka PDF
+    📂 Pilih File PDF
   </label>
+
+  <button id="openPdfBtn" type="button">
+    📥 Buka File PDF
+  </button>
+
+</div>
 
   <input
     type="file"
@@ -2089,7 +2332,7 @@ body.light-mode #pageStatus {
     <span id="totalPages">/ 0</span>
 
     <button id="goPage" type="button" disabled>
-      Pergi
+  Buka
     </button>
 
     <button id="next" type="button" disabled>
@@ -2211,6 +2454,15 @@ if (!St || !St.PageFlip) {
   }
 
 const fileInput = document.getElementById("pdfFile");
+const openPdfBtn = document.getElementById("openPdfBtn");
+const pdfSelectActions =
+  document.getElementById("pdfSelectActions");
+const pdfDropZone =
+  document.getElementById("pdfDropZone");
+
+openPdfBtn.addEventListener("click", function() {
+  fileInput.click();
+});  
 const bookElement = document.getElementById("book");
 const loading = document.getElementById("loading");
 
@@ -2301,11 +2553,17 @@ if (!pdfjsLib) {
 
     await createBook();
 
-    // Aktifkan tombol Bookmark setelah PDF terbuka
-    bookmarkBtn.disabled = false;
-    showBookmarksBtn.disabled = false;
+await createBook();
 
-    loading.style.display = "none";
+// Aktifkan tombol Bookmark
+bookmarkBtn.disabled = false;
+showBookmarksBtn.disabled = false;
+
+// Sembunyikan pemilihan PDF setelah berhasil dibuka
+pdfSelectActions.style.display = "none";
+pdfDropZone.style.display = "none";
+
+loading.style.display = "none";
 
   } catch (error) {
 
@@ -2428,38 +2686,60 @@ renderingPages.clear();
     throw new Error("Fitur buka buku belum tersedia. Periksa koneksi internet.");
   }
     
-// UKURAN BUKU MENYESUAIKAN AREA PEMBACA
+  
+// UKURAN BUKU RESPONSIF
+
 const firstPdfPage = await pdfDocument.getPage(1);
 
 const originalViewport = firstPdfPage.getViewport({
   scale: 1
 });
 
-// Lebar mengikuti area pembaca
-const pageWidth = Math.min(
-  bookElement.clientWidth,
-  900
+const isMobile = window.matchMedia(
+  "(max-width: 700px)"
+).matches;
+
+const availableWidth = bookElement.clientWidth;
+
+// Desktop menggunakan dua halaman.
+// HP menggunakan satu halaman.
+let pageWidth = isMobile
+  ? availableWidth
+  : availableWidth / 2;
+
+pageWidth = Math.min(pageWidth, 520);
+
+const ratio =
+  originalViewport.height / originalViewport.width;
+
+let pageHeight = pageWidth * ratio;
+
+// Batasi tinggi agar sesuai layar.
+const maxHeight = Math.min(
+  window.innerHeight * 0.78,
+  760
 );
 
-// Pertahankan proporsi asli PDF
-const pageHeight = Math.round(
-  pageWidth *
-  (originalViewport.height / originalViewport.width)
-);
+if (pageHeight > maxHeight) {
+  pageHeight = maxHeight;
+  pageWidth = pageHeight / ratio;
+}
 
-// Sesuaikan tinggi area buku
+pageWidth = Math.max(240, pageWidth);
+pageHeight = Math.round(pageHeight);
+
 bookElement.style.height = pageHeight + "px";
 
 pageFlip = new St.PageFlip(
   bookElement,
   {
-    width: pageWidth,
+    width: Math.round(pageWidth),
     height: pageHeight,
     size: "stretch",
-    minWidth: 280,
+    minWidth: 240,
     maxWidth: 900,
-    minHeight: 420,
-    maxHeight: 1400,
+    minHeight: 320,
+    maxHeight: 900,
     showCover: true,
     usePortrait: true,
     mobileScrollSupport: false,
@@ -2505,7 +2785,33 @@ pageFlip = new St.PageFlip(
 
 }
 
+// RESPONSIVE SAAT UKURAN LAYAR BERUBAH
 
+let resizeTimer;
+
+window.addEventListener("resize", function() {
+
+  if (!pdfDocument || readerMode !== "book") return;
+
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(async function() {
+
+    const currentPage = pageFlip
+      ? pageFlip.getCurrentPageIndex()
+      : 0;
+
+    await createBook();
+
+    if (pageFlip) {
+      pageFlip.turnToPage(
+        Math.min(currentPage, total - 1)
+      );
+    }
+
+  }, 300);
+
+});
 
 // PILIH MODEL MEMBACA
 const scrollModeBtn = document.getElementById("scrollModeBtn");
