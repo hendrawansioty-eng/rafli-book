@@ -1416,6 +1416,149 @@ body {
     font-size: 12px;
   }
 }
+
+/* =====================================
+   RAFLI BOOK - PREMIUM READER HEADER
+===================================== */
+
+.reader-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 22px;
+  background: linear-gradient(
+    120deg,
+    #080808,
+    #19140a,
+    #080808
+  );
+  border-bottom: 2px solid #e9b52e;
+  box-shadow: 0 3px 15px #e9b52e35;
+}
+
+.reader-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.reader-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border: 2px solid #e9b52e;
+  border-radius: 15px;
+  box-shadow: 0 0 13px #e9b52e70;
+}
+
+.reader-brand-text h2 {
+  color: #ffffff;
+  font-size: 27px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.reader-brand-text h2 span {
+  color: #ffcc45;
+}
+
+.reader-brand-text p {
+  color: #cccccc;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.reader-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reader-header-actions button {
+  border: 1px solid #e9b52e;
+  background: linear-gradient(
+    145deg,
+    #29200d,
+    #080808
+  );
+  color: #ffdc75;
+  border-radius: 30px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 8px #e9b52e35;
+}
+
+#settingsBtn {
+  width: 48px;
+  height: 48px;
+  padding: 5px;
+  font-size: 23px;
+  border-radius: 50%;
+}
+
+/* MODE SIANG HEADER */
+
+body.light-mode .reader-header {
+  background: #ffffff;
+  border-bottom: 2px solid #c89b36;
+}
+
+body.light-mode .reader-brand-text h2 {
+  color: #222222;
+}
+
+body.light-mode .reader-brand-text p {
+  color: #666666;
+}
+
+/* RESPONSIVE HP */
+
+@media(max-width:600px) {
+
+  .reader-header {
+    padding: 12px 9px;
+    gap: 7px;
+  }
+
+  .reader-brand {
+    gap: 8px;
+  }
+
+  .reader-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+
+  .reader-brand-text h2 {
+    font-size: 17px;
+  }
+
+  .reader-brand-text p {
+    font-size: 9px;
+  }
+
+  .reader-header-actions {
+    gap: 5px;
+  }
+
+  .reader-header-actions button {
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+
+  #settingsBtn {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
+}
   
 </style>
 </head>
@@ -1550,6 +1693,39 @@ body {
 </div>
   
 <div id="readerPanel" style="display:none;">
+
+<!-- HEADER PREMIUM RAFLI BOOK -->
+<header class="reader-header">
+
+  <div class="reader-brand">
+
+    <img
+      src="logo-rafli-book-final.png"
+      alt="Logo RAFLI BOOK"
+      class="reader-logo"
+    >
+
+    <div class="reader-brand-text">
+      <h2>RAFLI <span>BOOK</span></h2>
+      <p>Digital Library • Read Your Favorite Books</p>
+    </div>
+
+  </div>
+
+  <div class="reader-header-actions">
+
+    <button id="themeToggle" type="button">
+      ☀️ Mode Siang
+    </button>
+
+    <button id="settingsBtn" type="button"
+      aria-label="Pengaturan">
+      ⚙️
+    </button>
+
+  </div>
+
+</header>
 
 <!-- =================================
      RAFBOOK - HALAMAN PEMBACA PDF
@@ -2476,7 +2652,37 @@ logoutBtn.addEventListener("click", async () => {
   }
 
 });
-  
+ 
+// =====================================
+// MODE SIANG DAN MALAM RAFLI BOOK
+// =====================================
+
+const themeToggle = document.getElementById("themeToggle");
+
+function updateThemeButton() {
+
+  if (document.body.classList.contains("light-mode")) {
+
+    themeToggle.textContent = "🌙 Mode Malam";
+
+  } else {
+
+    themeToggle.textContent = "☀️ Mode Siang";
+
+  }
+
+}
+
+themeToggle.addEventListener("click", function() {
+
+  document.body.classList.toggle("light-mode");
+
+  updateThemeButton();
+
+});
+
+updateThemeButton();
+ 
 </script>
 
 </body>
