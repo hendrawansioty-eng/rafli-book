@@ -2873,6 +2873,17 @@ themeToggle.addEventListener("click", function() {
 
 updateThemeButton();
  
+// TOMBOL PINTAS MENU PENGATURAN
+const settingsBtn = document.getElementById("settingsBtn");
+const readerTools = document.querySelector(".reader-tools");
+
+settingsBtn.addEventListener("click", function() {
+  readerTools.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
 </script>
 
 </body>
