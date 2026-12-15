@@ -2427,12 +2427,50 @@ renderingPages.clear();
     if (!St || !St.PageFlip) {
     throw new Error("Fitur buka buku belum tersedia. Periksa koneksi internet.");
   }
-    pageFlip = new St.PageFlip(
-      bookElement,
-      {
-        width: 520,
-        height: 780,
-        size: "stretch",
+    
+// UKURAN BUKU MENYESUAIKAN AREA PEMBACA
+const firstPdfPage = await pdfDocument.getPage(1);
+
+const originalViewport = firstPdfPage.getViewport({
+  scale: 1
+});
+
+// Lebar mengikuti area pembaca
+const pageWidth = Math.min(
+  bookElement.clientWidth,
+  900
+);
+
+// Pertahankan proporsi asli PDF
+const pageHeight = Math.round(
+  pageWidth *
+  (originalViewport.height / originalViewport.width)
+);
+
+// Sesuaikan tinggi area buku
+bookElement.style.height = pageHeight + "px";
+
+pageFlip = new St.PageFlip(
+  bookElement,
+  {
+    width: pageWidth,
+    height: pageHeight,
+    size: "stretch",
+    minWidth: 280,
+    maxWidth: 900,
+    minHeight: 420,
+    maxHeight: 1400,
+    showCover: true,
+    usePortrait: true,
+    mobileScrollSupport: false,
+    flippingTime: 800,
+    drawShadow: true,
+    maxShadowOpacity: 0.5,
+    autoSize: true,
+    startPage: 0
+  }
+);
+
         minWidth: 280,
         maxWidth: 650,
         minHeight: 420,
