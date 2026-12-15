@@ -2415,6 +2415,212 @@ body.light-mode .bottom-tool {
     border-radius: 15px;
   }
 }
+
+/* ==================================
+   RAFLI BOOK - PREMIUM GOLD DESIGN
+   TAHAP 1: TAMPILAN PEMBACA PDF
+================================== */
+
+#readerPanel {
+  background:
+    radial-gradient(ellipse at top, #302000 0%, #080808 65%);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* HEADER */
+#readerPanel .reader-header {
+  background: linear-gradient(
+    120deg,
+    #050505,
+    #17110a,
+    #050505
+  );
+  border-bottom: 2px solid #ffd025;
+  box-shadow: 0 4px 20px #ffbd2535;
+  border-radius: 0 0 18px 18px;
+}
+
+/* LOGO */
+#readerPanel .reader-logo {
+  border: 2px solid #ffd025;
+  box-shadow:
+    0 0 12px #ffbd25,
+    0 0 25px #ffbd2555;
+}
+
+/* JUDUL */
+#readerPanel .reader-brand-text h2 {
+  color: #ffffff;
+}
+
+#readerPanel .reader-brand-text h2 span {
+  color: #ffd025;
+}
+
+/* AREA PEMBACA */
+#readerPanel .reader-layout {
+  gap: 16px;
+}
+
+#readerPanel .reader-topbar {
+  background: linear-gradient(120deg, #080808, #211707);
+  border: 2px solid #ffd025;
+  border-radius: 24px;
+  box-shadow: 0 0 15px #ffbd2540;
+  padding: 12px;
+}
+
+/* AREA PILIH PDF */
+#readerPanel .pdf-file-area {
+  color: #ffffff;
+}
+
+#readerPanel .pdf-select-actions {
+  gap: 10px;
+}
+
+#readerPanel .file-label,
+#readerPanel #openPdfBtn {
+  background: linear-gradient(135deg, #171717, #080808);
+  color: #ffd025;
+  border: 1px solid #ffd025;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+/* AREA BUKU */
+#readerPanel .book-area {
+  background:
+    radial-gradient(circle, #241a08, #080808 75%);
+  border-radius: 22px;
+  padding: 12px;
+}
+
+/* BINGKAI BUKU */
+#readerPanel #book {
+  border: 2px solid #ffd025;
+  border-radius: 20px;
+  box-shadow:
+    0 0 12px #ffd025,
+    0 0 30px #ffbd2540;
+}
+
+/* STATUS HALAMAN */
+#readerPanel #pageStatus {
+  background: #101010;
+  color: #ffd025;
+  border: 1px solid #ffd025;
+  border-radius: 30px;
+  padding: 10px 18px;
+}
+
+/* NAVIGASI HALAMAN */
+#readerPanel .page-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto;
+}
+
+#readerPanel .page-control button,
+#readerPanel .reader-bottom-tools button {
+  background: linear-gradient(135deg, #171717, #050505);
+  color: #ffffff;
+  border: 2px solid #ffd025;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-weight: bold;
+  box-shadow: 0 0 10px #ffbd2535;
+}
+
+/* EFEK TOMBOL */
+#readerPanel button:not(:disabled):active {
+  transform: scale(0.96);
+  box-shadow: 0 0 18px #ffd025;
+}
+
+/* TOOLBAR BAWAH */
+#readerPanel .reader-bottom-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(120deg, #080808, #211707);
+  border: 1px solid #ffd025;
+  border-radius: 22px;
+}
+
+/* PANEL PENGATURAN */
+#readerPanel .reader-tools {
+  background: #0c0c0c;
+  color: #ffffff;
+  border: 1px solid #ffd025;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 700px) {
+
+  #readerPanel {
+    padding: 8px;
+  }
+
+  #readerPanel .reader-header {
+    min-height: 95px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  #readerPanel .reader-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  #readerPanel .reader-brand {
+    gap: 10px;
+  }
+
+  #readerPanel .reader-brand-text h2 {
+    font-size: 21px;
+  }
+
+  #readerPanel .reader-brand-text p {
+    font-size: 10px;
+  }
+
+  #readerPanel .reader-topbar {
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  #readerPanel .book-area {
+    padding: 5px;
+  }
+
+  #readerPanel #book {
+    border-radius: 14px;
+  }
+
+  #readerPanel .page-control {
+    gap: 6px;
+  }
+
+  #readerPanel .page-control button {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  #readerPanel .reader-bottom-tools {
+    gap: 8px;
+    padding: 8px;
+  }
+}
   
 </style>
 </head>
