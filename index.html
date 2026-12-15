@@ -1745,6 +1745,54 @@ body.light-mode #pageStatus {
     flex-wrap: wrap;
   }
 }
+
+/* =====================================
+   FIX LABEL HALAMAN - TIDAK MENUTUP PDF
+===================================== */
+
+.book-area {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+
+/* Label halaman berada di atas buku */
+#pageStatus {
+  position: static !important;
+  align-self: flex-end;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 5px 10px auto;
+  padding: 8px 15px;
+
+  color: #ffe28a;
+  background: linear-gradient(145deg, #24200f, #050505);
+  border: 1px solid #e9b52e;
+  border-radius: 25px;
+  box-shadow: 0 0 10px #e9b52e55;
+
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Mode siang */
+body.light-mode #pageStatus {
+  color: #65450d;
+  background: #fff9e9;
+  border-color: #c89b36;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  #pageStatus {
+    font-size: 11px;
+    padding: 7px 11px;
+    margin-bottom: 8px;
+  }
+}
   
 </style>
 </head>
