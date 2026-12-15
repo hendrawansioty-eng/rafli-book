@@ -1861,16 +1861,110 @@ body.light-mode #pageStatus {
     </small>
   </div>
 
+  
   <button id="scrollModeBtn" type="button">
     📜 Scroll Vertikal
   </button>
 
 </aside>
 
+<!-- BAGIAN TENGAH: PEMBACA PDF -->
+<main class="reader-main">
+
+  <div class="reader-topbar">
+    <strong>📖 RAFBOOK READER</strong>
+    <button id="fullscreen" type="button">
+      ⛶ Layar Penuh
+    </button>
+  </div>
+
+  <div class="book-area">
+
+    <div id="pageStatus" class="status">
+      Belum ada PDF
+    </div>
+
+    <div id="loading" style="display:none;">
+      Sedang membuka buku...
+    </div>
+
+    <div id="book"></div>
 
   </div>
 
+  <div id="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <div class="page-control">
+
+    <button id="prev" type="button" disabled>
+      ❮ Sebelumnya
+    </button>
+
+    <input
+      type="number"
+      id="pageNumber"
+      min="1"
+      value="1"
+      disabled
+    >
+
+    <span id="totalPages">/ 0</span>
+
+    <button id="goPage" type="button" disabled>
+      Pergi
+    </button>
+
+    <button id="next" type="button" disabled>
+      Berikutnya ❯
+    </button>
+
+  </div>
+
+</main>
+
+<!-- PANEL KANAN: PENGATURAN -->
+<aside class="reader-tools">
+
+  <h3>⚙️ Pengaturan</h3>
+
+  <div class="tool-section">
+    <strong>🔍 Ukuran Halaman</strong>
+
+    <div class="zoom-controls">
+      <button id="zoomOut" type="button" disabled>
+        −
+      </button>
+
+      <button id="zoomIn" type="button" disabled>
+        +
+      </button>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <strong>🔖 Bookmark</strong>
+
+    <button id="bookmarkBtn" type="button" disabled>
+      Tambahkan Bookmark
+    </button>
+
+    <button id="showBookmarksBtn" type="button" disabled>
+      Daftar Bookmark
+    </button>
+
+    <div id="bookmarkList" style="display:none;">
+      <div id="bookmarkItems"></div>
+    </div>
+  </div>
+
+</aside>
+
 </div>
+
+</div>
+
 
 <!-- PENUTUP AREA APP -->
 </div>
