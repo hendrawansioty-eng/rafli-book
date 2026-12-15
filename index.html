@@ -1659,6 +1659,92 @@ body.light-mode #pageStatus {
     font-size: 11px;
   }
 }
+
+/* =====================================
+   PERBAIKAN RESPONSIVE RAFLI BOOK
+===================================== */
+
+/* AREA PEMBACA DESKTOP */
+.reader-layout {
+  grid-template-columns: 220px minmax(0, 1fr) 215px;
+  align-items: start;
+  gap: 12px;
+}
+
+.reader-main {
+  min-width: 0;
+}
+
+.book-area {
+  min-height: 0;
+  height: auto;
+  position: relative;
+}
+
+#book {
+  width: 100%;
+  height: min(68vh, 620px);
+  min-height: 380px;
+  margin: auto;
+}
+
+/* TABLET */
+@media (max-width: 950px) {
+  .reader-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .reader-tools {
+    grid-column: 1 / -1;
+  }
+}
+
+/* HP */
+@media (max-width: 700px) {
+  #readerPanel {
+    padding: 8px;
+  }
+
+  .reader-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reader-sidebar,
+  .reader-main,
+  .reader-tools {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .reader-tools {
+    display: block;
+  }
+
+  .book-area {
+    min-height: 0;
+    padding: 5px;
+  }
+
+  #book {
+    height: min(55vh, 460px);
+    min-height: 320px;
+  }
+
+  #book.vertical-mode {
+    height: min(55vh, 460px);
+    min-height: 320px;
+  }
+
+  .reader-topbar {
+    gap: 8px;
+  }
+
+  .page-control {
+    flex-wrap: wrap;
+  }
+}
   
 </style>
 </head>
