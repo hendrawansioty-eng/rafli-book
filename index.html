@@ -2471,21 +2471,6 @@ pageFlip = new St.PageFlip(
   }
 );
 
-        minWidth: 280,
-        maxWidth: 900,
-        minHeight: 420,
-        maxHeight: 1400, 
-        showCover: true,
-        usePortrait: true,
-        mobileScrollSupport: false,
-        flippingTime: 800,
-        drawShadow: true,
-        maxShadowOpacity: 0.5,
-        autoSize: true,
-        startPage: 0
-      }
-    );
-
     const pages = bookElement.querySelectorAll(".page");
 
     pageFlip.loadFromHTML(pages);
