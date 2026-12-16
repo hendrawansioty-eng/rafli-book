@@ -2888,8 +2888,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 
 import {
   getAuth,
-  setPersistence,
-  browserLocalPersistence,
+  setPersistence(auth, inMemoryPersistence)
+  inMemoryPersistence, 
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendEmailVerification,
