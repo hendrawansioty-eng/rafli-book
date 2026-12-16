@@ -2016,10 +2016,52 @@ body.light-mode #pageStatus {
 }
 
 /* Tampilan HP */
+
 @media (max-width: 700px) {
     .reader-layout {
-        grid-template-columns: 88px minmax(0, 1fr) 88px;
-        gap: 5px;
+        grid-template-columns: 60px minmax(0, 1fr) 60px;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .reader-main {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .reader-sidebar,
+    .reader-tools {
+        min-width: 0;
+        padding: 4px;
+    }
+
+    .book-area {
+        width: 100%;
+        min-width: 0;
+        min-height: 72vh;
+        padding: 2px;
+        box-sizing: border-box;
+    }
+
+    #book {
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .pdf-drop-zone {
+        min-height: 42px;
+        padding: 3px;
+        font-size: 8px;
+    }
+
+    .file-label {
+        width: 100%;
+        min-width: 0;
+        padding: 6px 2px;
+        font-size: 9px;
+    }
+}
+
     }
 
     .reader-sidebar,
