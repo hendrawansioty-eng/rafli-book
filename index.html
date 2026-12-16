@@ -2425,10 +2425,6 @@ if (!pdfjsLib) {
 bookmarkBtn.disabled = false;
 showBookmarksBtn.disabled = false;
 
-// Sembunyikan pemilihan PDF setelah berhasil dibuka
-pdfSelectActions.style.display = "none";
-pdfDropZone.style.display = "none";
-
 loading.style.display = "none";
 
   } catch (error) {
@@ -2443,7 +2439,55 @@ loading.style.display = "none";
   }
 
 });
+// =====================================
+// FITUR SERET DAN LEPAS PDF
+// =====================================
 
+pdfDropZone.addEventListener("dragover", function(e) {
+  e.preventDefault();
+  pdfDropZone.classList.add("drag-over");
+});
+
+pdfDropZone.addEventListener("dragleave", function() {
+  pdfDropZone.classList.remove("drag-over");
+});
+
+pdfDropZone.addEventListener("drop", function(e) {
+  e.preventDefault();
+  pdfDropZone.classList.remove("drag-over");
+
+  const file = e.dataTransfer.files[0];
+
+  if (!file || (
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  )) {
+    alert("Silakan pilih file PDF yang benar.");
+    return;
+  }
+
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+
+  fileInput.files = transfer.files;
+
+  fileInput.dispatchEvent(
+    new Event("change", { bubbles: true })
+  );
+});
+
+ // BUKA PEMILIH PDF SAAT AREA DISENTUH
+pdfDropZone.addEventListener("click", function() {
+  fileInput.click();
+});
+
+// DUKUNGAN KEYBOARD
+pdfDropZone.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fileInput.click();
+  }
+}); 
 async function createBook() {
 
   if (pageFlip) {
