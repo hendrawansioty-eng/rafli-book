@@ -2358,6 +2358,49 @@ body.light-mode #pageStatus {
     font-size: 19px;
   }
 }
+
+/* TOMBOL PILIH PDF DI BAWAH HEADER */
+.pdf-top-action {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 10px;
+  box-sizing: border-box;
+}
+
+.pdf-main-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 210px;
+  padding: 13px 28px;
+  border: 2px solid #d6ad45;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d9a832, #8e6415);
+  color: #100b03;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(218, 164, 48, 0.25);
+}
+
+.pdf-main-button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 700px) {
+  .pdf-top-action {
+    padding: 10px;
+  }
+
+  .pdf-main-button {
+    width: 85%;
+    min-width: 0;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
  
 </style>
 </head>
@@ -2518,6 +2561,13 @@ body.light-mode #pageStatus {
     </div>
   </div>
 </header>
+
+<!-- TOMBOL PILIH PDF -->
+<div class="pdf-top-action">
+  <label for="pdfFile" class="pdf-main-button">
+    📂 Pilih File PDF
+  </label>
+</div>
 
 <!-- =================================
      RAFBOOK - HALAMAN PEMBACA PDF
