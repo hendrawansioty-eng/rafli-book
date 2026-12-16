@@ -2019,7 +2019,7 @@ body.light-mode #pageStatus {
 
 @media (max-width: 700px) {
     .reader-layout {
-        grid-template-columns: 60px minmax(0, 1fr) 60px;
+        grid-template-columns: minmax(0, 1fr);
         gap: 4px;
         width: 100%;
     }
@@ -2028,6 +2028,28 @@ body.light-mode #pageStatus {
         min-width: 0;
         width: 100%;
     }
+  .reader-sidebar,
+.reader-tools {
+    display: none !important;
+}
+
+.reader-main {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+.book-area {
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+}
+
+#book {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+      }
 
     .reader-sidebar,
     .reader-tools {
