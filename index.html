@@ -2135,14 +2135,41 @@ body.light-mode #pageStatus {
     display: block !important;
     padding: 6px !important;
   }
+.reader-sidebar h3,
+.reader-sidebar p {
+  display: none !important;
+}
 
-  .reader-sidebar h3,
-  .reader-sidebar p,
-  .reader-sidebar .pdf-drop-zone,
-  #pdfFileName {
-    display: none !important;
+.reader-sidebar .pdf-drop-zone {
+  display: none !important;
+}
+
+#pdfSelectActions {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.reader-sidebar .pdf-file-area {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.reader-sidebar .file-label {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 180px !important;
+  min-width: 150px !important;
+  padding: 12px !important;
+}
+
+#pdfFileName {
+  display: block !important;
+  text-align: center !important;
   }
-
+  
   .reader-sidebar .pdf-file-area {
     display: flex !important;
     justify-content: center !important;
@@ -2206,6 +2233,129 @@ body.light-mode #pageStatus {
     font-size: 12px !important;
     padding: 9px 11px !important;
     min-height: 38px !important;
+  }
+}
+
+/* HEADER PREMIUM RAFBOOK */
+.reader-header {
+  width: 100%;
+  min-height: 105px;
+  padding: 12px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-sizing: border-box;
+  background: linear-gradient(110deg, #080603, #171006, #080603);
+  border-bottom: 2px solid #c99b32;
+  box-shadow: 0 4px 18px rgba(218, 164, 48, 0.22);
+}
+
+.reader-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.reader-logo {
+  width: 125px;
+  height: 82px;
+  object-fit: contain;
+}
+
+.reader-brand-text {
+  border-left: 2px solid #d5a637;
+  padding-left: 22px;
+}
+
+.reader-brand-text h2 {
+  margin: 0;
+  color: #f3d27b;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.reader-brand-text h2 span {
+  color: #fff0bd;
+}
+
+.reader-brand-text p {
+  margin: 3px 0 0;
+  color: #eee;
+  font-size: 17px;
+}
+
+.reader-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+#themeToggle {
+  padding: 14px 24px;
+  border: 2px solid #d6ad45;
+  border-radius: 35px;
+  background: #100c05;
+  color: #fff0c0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.reader-profile {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #d6ad45;
+  border-radius: 50%;
+  background: #17120a;
+  font-size: 29px;
+}
+
+@media (max-width: 700px) {
+  .reader-header {
+    min-height: 76px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .reader-brand {
+    gap: 8px;
+  }
+
+  .reader-logo {
+    width: 65px;
+    height: 55px;
+  }
+
+  .reader-brand-text {
+    padding-left: 9px;
+  }
+
+  .reader-brand-text h2 {
+    font-size: 17px;
+  }
+
+  .reader-brand-text p {
+    font-size: 9px;
+  }
+
+  .reader-header-actions {
+    gap: 7px;
+  }
+
+  #themeToggle {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .reader-profile {
+    width: 35px;
+    height: 35px;
+    font-size: 19px;
   }
 }
  
@@ -2345,30 +2495,28 @@ body.light-mode #pageStatus {
 
 <!-- HEADER PREMIUM RAFLI BOOK -->
 <header class="reader-header">
-
   <div class="reader-brand">
-
     <img
       src="logo-rafli-book-final.png"
-      alt="Logo RAFLI BOOK"
+      alt="Logo RAFBOOK"
       class="reader-logo"
     >
 
     <div class="reader-brand-text">
       <h2>RAFLI <span>BOOK</span></h2>
-      <p>Digital Library • Read Your Favorite Books</p>
+      <p>Perpustakaan Digital Modern</p>
     </div>
-
   </div>
 
-<div class="reader-header-actions">
+  <div class="reader-header-actions">
+    <button id="themeToggle" type="button">
+      ☀️ Mode Siang⌄
+    </button>
 
-  <button id="themeToggle" type="button">
-    ☀️ Mode Siang
-  </button>
- 
-</div>
-
+    <div class="reader-profile" aria-label="Profil pengguna">
+      👤
+    </div>
+  </div>
 </header>
 
 <!-- =================================
