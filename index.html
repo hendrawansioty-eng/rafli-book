@@ -1900,6 +1900,28 @@ body.light-mode #pageStatus {
   padding: 13px 25px;
   text-align: center;
   }
+
+/* Tampilan tombol bookmark */
+.bookmark-item {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid #b88a2b;
+    border-radius: 8px;
+    background: #171717;
+    color: #f0c45a;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bookmark-item:hover {
+    background: #292116;
+}
+
+[hidden] {
+    display: none !important;
+}
   
 </style>
 </head>
@@ -3090,6 +3112,127 @@ themeToggle.addEventListener("click", function() {
 });
 
 updateThemeButton();
+
+// ===============================
+// SISTEM BOOKMARK RAFLI BOOK
+// ===============================
+
+function getCurrentBookmarkPage() {
+    if (!pageFlip) return 1;
+    return pageFlip.getCurrentPageIndex() + 1;
+}
+
+function saveBookmarks() {
+    if (!currentBookKey) return;
+
+    localStorage.setItem(
+        currentBookKey,
+        JSON.stringify(bookmarks)
+    );
+}
+
+function renderBookmarks() {
+    const containers = [
+        document.getElementById("bookmarkItemsSide"),
+        document.getElementById("bookmarkItems")
+    ];
+
+    containers.forEach(container => {
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        if (bookmarks.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = "Belum ada halaman tersimpan.";
+            container.appendChild(empty);
+            return;
+        }
+
+        bookmarks
+            .slice()
+            .sort((a, b) => a.page - b.page)
+            .forEach(item => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.textContent = "📖 Halaman " + item.page;
+                button.className = "bookmark-item";
+
+                button.addEventListener("click", () => {
+                    if (pageFlip) {
+                        pageFlip.flip(item.page - 1);
+                    }
+                });
+
+                container.appendChild(button);
+            });
+    });
+}
+
+function addBookmark() {
+    if (!pdfDocument || !currentBookKey) {
+        alert("Buka PDF terlebih dahulu.");
+        return;
+    }
+
+    const page = getCurrentBookmarkPage();
+    const existingIndex = bookmarks.findIndex(
+        item => Number(item.page) === page
+    );
+
+    if (existingIndex >= 0) {
+        bookmarks.splice(existingIndex, 1);
+        alert("Bookmark halaman " + page + " dihapus.");
+    } else {
+        bookmarks.push({
+            page: page,
+            date: new Date().toISOString()
+        });
+
+        alert("Halaman " + page + " berhasil disimpan.");
+    }
+
+    saveBookmarks();
+    renderBookmarks();
+}
+
+function toggleBookmarkList() {
+    const lists = [
+        document.getElementById("bookmarkListSide"),
+        document.getElementById("bookmarkList")
+    ];
+
+    lists.forEach(list => {
+        if (list) {
+            list.hidden = !list.hidden;
+        }
+    });
+
+    renderBookmarks();
+}
+
+// Hubungkan tombol bookmark
+[
+    "bookmarkBtn",
+    "bookmarkBtnSide"
+].forEach(id => {
+    const button = document.getElementById(id);
+    if (button) {
+        button.addEventListener("click", addBookmark);
+    }
+});
+
+// Hubungkan tombol daftar bookmark
+[
+    "showBookmarksBtn",
+    "showBookmarksBtnSide"
+].forEach(id => {
+    const button = document.getElementById(id);
+    if (button) {
+        button.addEventListener("click", toggleBookmarkList);
+    }
+});
  
 </script>
 
