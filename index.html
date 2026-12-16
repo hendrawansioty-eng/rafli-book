@@ -2471,6 +2471,28 @@ body.light-mode #pageStatus {
     max-width: 100% !important;
   }
 }
+
+/* Tombol lihat sandi */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  min-width: 0;
+  flex: 1;
+  padding-right: 8px;
+}
+
+.toggle-password {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #d9ad45;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px;
+}
  
 </style>
 </head>
@@ -2508,15 +2530,24 @@ body.light-mode #pageStatus {
         >
       </div>
 
-      <div class="login-input">
-        <span>🔒</span>
-        <input
-          type="password"
-          id="authPassword"
-          placeholder="Kata sandi"
-          autocomplete="current-password"
-        >
-      </div>
+      
+<div class="login-input password-field">
+  <span>🔒</span>
+  <input
+    type="password"
+    id="authPassword"
+    placeholder="Kata sandi"
+    autocomplete="current-password"
+  >
+  <button
+    type="button"
+    id="togglePasswordBtn"
+    class="toggle-password"
+  >
+    👁️ Lihat
+  </button>
+</div>
+
 
       <button id="loginBtn" class="login-submit" type="button">
         ➜ Masuk
@@ -3788,6 +3819,18 @@ function toggleBookmarkList() {
     if (button) {
         button.addEventListener("click", toggleBookmarkList);
     }
+});
+
+const passwordInput = document.getElementById("authPassword");
+const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+
+togglePasswordBtn?.addEventListener("click", () => {
+  const isHidden = passwordInput.type === "password";
+
+  passwordInput.type = isHidden ? "text" : "password";
+  togglePasswordBtn.textContent = isHidden
+    ? "🙈 Sembunyikan"
+    : "👁️ Lihat";
 });
  
 </script>
