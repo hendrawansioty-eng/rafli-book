@@ -3240,6 +3240,7 @@ function addBookmark() {
     renderBookmarks();
 }
 
+
 function toggleBookmarkList() {
     const lists = [
         document.getElementById("bookmarkListSide"),
@@ -3248,7 +3249,10 @@ function toggleBookmarkList() {
 
     lists.forEach(list => {
         if (list) {
-            list.hidden = !list.hidden;
+            const isHidden =
+                window.getComputedStyle(list).display === "none";
+
+            list.style.display = isHidden ? "block" : "none";
         }
     });
 
