@@ -2109,6 +2109,11 @@ body {
   </div>
 
   <div class="reader-header-actions">
+    
+<button id="readerHomeBtn" type="button" class="reader-home-btn">
+    🏠 Beranda
+</button>
+
     <button id="themeToggle" type="button">
       ☀️ Mode Siang⌄
     </button>
@@ -2956,6 +2961,21 @@ if (startReadingBtn && homePanel && readerPanel) {
     });
 
         }
+
+// TOMBOL KEMBALI KE BERANDA
+const readerHomeBtn = document.getElementById("readerHomeBtn");
+
+if (readerHomeBtn && homePanel && readerPanel) {
+    readerHomeBtn.addEventListener("click", function() {
+        readerPanel.style.display = "none";
+        homePanel.style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
 
 
 // STATUS LOGIN PENGGUNA
