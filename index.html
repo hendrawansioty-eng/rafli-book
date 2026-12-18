@@ -3312,17 +3312,16 @@ logoutBtn.addEventListener("click", async () => {
 // MODE SIANG DAN MALAM RAFLI BOOK
 // =====================================
 
-const themeToggle = document.getElementById("themeToggle");
-
 function updateThemeButton() {
 
   if (document.body.classList.contains("light-mode")) {
 
-    themeToggle.textContent = "🌙 Mode Malam";
+    themeToggle.textContent = "🌞 Mode Siang";
 
   } else {
 
-    themeToggle.textContent = "☀️ Mode Siang";
+    themeToggle.textContent = "🌙 Mode Malam";
+
 
   }
 
