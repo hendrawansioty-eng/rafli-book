@@ -2749,10 +2749,6 @@ pageWidth = Math.min(pageWidth, 900);
 
   bookElement.style.height = pageHeight + "px";
 
-  for (let i = 0; i < Math.min(total, 4); i++) {
-    await renderPage(i);
-  }
-
   if (!St || !St.PageFlip) {
     throw new Error("PageFlip belum berhasil dimuat.");
   }
@@ -2777,7 +2773,14 @@ pageWidth = Math.min(pageWidth, 900);
 
   const pages = bookElement.querySelectorAll(".page");
 
-  pageFlip.loadFromHTML(pages);
+pageFlip.loadFromHTML(pages);
+
+// Render halaman setelah PageFlip selesai memuat halaman
+await new Promise(resolve => requestAnimationFrame(resolve));
+
+for (let i = 0; i < Math.min(total, 4); i++) {
+    await renderPage(i);
+    }
 
   pageFlip.on("flip", function(event) {
 
