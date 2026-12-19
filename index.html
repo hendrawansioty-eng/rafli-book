@@ -2061,6 +2061,96 @@ body {
     font-weight: bold;
     font-size: 15px;
   }
+
+/* ==========================================
+   RAFLI BOOK - FIX AREA PEMBACA PDF
+========================================== */
+
+/* Area buku tidak boleh memotong halaman */
+#readerPanel .book-area {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 12px 5px !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Ukuran buku dikendalikan JavaScript */
+#readerPanel #book {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+    margin: 0 auto !important;
+    overflow: hidden;
+}
+
+/* Halaman PDF */
+#readerPanel #book .page {
+    background: #ffffff !important;
+    overflow: hidden !important;
+}
+
+#readerPanel #book .page canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    transform: none !important;
+}
+
+/* Navigasi kiri dan kanan */
+#readerPanel .page-control {
+    width: 100%;
+    max-width: 1100px;
+    margin: 12px auto;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 12px;
+    padding: 10px 5px;
+    background: transparent;
+    border: none;
+}
+
+#readerPanel .page-control button {
+    width: auto;
+    min-width: 125px;
+    min-height: 44px;
+    border: 1px solid #d7b77b;
+    background: linear-gradient(145deg,#292929,#101010);
+    color: #ffe28a;
+}
+
+/* Mode siang */
+body.light-mode #readerPanel .book-area {
+    background: #f1f2f4 !important;
+}
+
+/* HP */
+@media(max-width:700px) {
+    #readerPanel .book-area {
+        padding: 5px 2px !important;
+    }
+
+    #readerPanel .page-control {
+        padding: 8px 5px;
+        gap: 8px;
+    }
+
+    #readerPanel .page-control button {
+        min-width: 0;
+        width: 48%;
+        padding: 11px 5px;
+        font-size: 12px;
+    }
+}
   
 </style>
 </head>
@@ -2555,6 +2645,7 @@ let total = 0;
 let zoom = 1;
 let readerMode = "book";
 
+let renderVersion = 0;
 const renderedPages = new Set();
 const renderingPages = new Map();
 
@@ -2687,7 +2778,11 @@ pdfDropZone.addEventListener("keydown", function(e) {
     fileInput.click();
   }
 }); 
+
 async function createBook() {
+renderVersion++;
+  // Batalkan proses render buku sebelumnya
+
 
   if (pageFlip) {
     pageFlip.destroy();
@@ -2698,7 +2793,11 @@ async function createBook() {
   renderedPages.clear();
   renderingPages.clear();
 
+  const version = renderVersion;
+
+  // Buat halaman kosong sesuai jumlah halaman PDF
   for (let i = 0; i < total; i++) {
+
     const page = document.createElement("div");
     page.className = "page";
 
@@ -2711,6 +2810,8 @@ async function createBook() {
 
   const firstPdfPage = await pdfDocument.getPage(1);
 
+  if (version !== renderVersion) return;
+
   const originalViewport = firstPdfPage.getViewport({
     scale: 1
   });
@@ -2719,15 +2820,17 @@ async function createBook() {
     "(max-width: 700px)"
   ).matches;
 
-  
-const availableWidth = bookElement.clientWidth;
+  const availableWidth = Math.max(
+    240,
+    bookElement.parentElement.clientWidth - 12
+  );
 
-let pageWidth = availableWidth - 16;
+  // Satu halaman di HP, dua halaman di layar besar
+  let pageWidth = isMobile
+    ? availableWidth - 8
+    : (availableWidth - 20) / 2;
 
-// Gunakan lebar area tengah secara maksimal
-pageWidth = Math.max(240, pageWidth);
-pageWidth = Math.min(pageWidth, 900);
-
+  pageWidth = Math.min(pageWidth, 850);
 
   const ratio =
     originalViewport.height / originalViewport.width;
@@ -2735,7 +2838,7 @@ pageWidth = Math.min(pageWidth, 900);
   let pageHeight = pageWidth * ratio;
 
   const maxHeight = Math.min(
-    window.innerHeight * 0.78,
+    window.innerHeight * (isMobile ? 0.52 : 0.68),
     760
   );
 
@@ -2744,9 +2847,10 @@ pageWidth = Math.min(pageWidth, 900);
     pageWidth = pageHeight / ratio;
   }
 
-  pageWidth = Math.max(240, pageWidth);
+  pageWidth = Math.max(180, Math.round(pageWidth));
   pageHeight = Math.round(pageHeight);
 
+  bookElement.style.width = "100%";
   bookElement.style.height = pageHeight + "px";
 
   if (!St || !St.PageFlip) {
@@ -2754,12 +2858,12 @@ pageWidth = Math.min(pageWidth, 900);
   }
 
   pageFlip = new St.PageFlip(bookElement, {
-    width: Math.round(pageWidth),
+    width: pageWidth,
     height: pageHeight,
     size: "stretch",
-    minWidth: 240,
-    maxWidth: 900,
-    minHeight: 320,
+    minWidth: 180,
+    maxWidth: 850,
+    minHeight: 250,
     maxHeight: 900,
     showCover: true,
     usePortrait: true,
@@ -2773,24 +2877,38 @@ pageWidth = Math.min(pageWidth, 900);
 
   const pages = bookElement.querySelectorAll(".page");
 
-pageFlip.loadFromHTML(pages);
+  pageFlip.loadFromHTML(pages);
 
-// Render halaman setelah PageFlip selesai memuat halaman
-await new Promise(resolve => requestAnimationFrame(resolve));
+  // Tunggu PageFlip menyiapkan halaman
+  await new Promise(resolve =>
+    requestAnimationFrame(resolve)
+  );
 
-for (let i = 0; i < Math.min(total, 4); i++) {
-    await renderPage(i);
-    }
+  if (version !== renderVersion) return;
+
+  // Render empat halaman pertama
+  for (let i = 0; i < Math.min(total, 4); i++) {
+    await renderPage(i, version);
+  }
+
+  if (version !== renderVersion) return;
 
   pageFlip.on("flip", function(event) {
+
+    if (version !== renderVersion) return;
 
     const current = event.data;
 
     updateStatus(current);
 
-    for (let i = current - 2; i <= current + 3; i++) {
+    // Siapkan halaman di sekitar halaman aktif
+    for (
+      let i = current - 2;
+      i <= current + 3;
+      i++
+    ) {
       if (i >= 0 && i < total) {
-        renderPage(i);
+        renderPage(i, version);
       }
     }
 
@@ -2799,9 +2917,11 @@ for (let i = 0; i < Math.min(total, 4); i++) {
   updateStatus(0);
 
   prevButton.disabled = false;
-  nextButton.disabled = false;
+  nextButton.disabled = total <= 1;
+
   goPage.disabled = false;
   pageNumber.disabled = false;
+
   zoomIn.disabled = false;
   zoomOut.disabled = false;
 
@@ -2844,11 +2964,14 @@ window.addEventListener("resize", function() {
 
 
 // MERENDER HALAMAN ASLI PDF
-async function renderPage(index) {
+
+async function renderPage(index, version = renderVersion) {
 
   if (!pdfDocument) return;
 
   if (index < 0 || index >= total) return;
+
+  if (version !== renderVersion) return;
 
   if (renderedPages.has(index)) return;
 
@@ -2858,40 +2981,75 @@ async function renderPage(index) {
 
   const promise = (async function() {
 
+    let renderTask = null;
+
     try {
 
-      const page = await pdfDocument.getPage(index + 1);
+      const documentReference = pdfDocument;
 
-      const viewport = page.getViewport({
-        scale: 1.5
-      });
+      const pdfPage = await documentReference.getPage(
+        index + 1
+      );
 
-      const pageElement =
-        bookElement.querySelectorAll(".page")[index];
+      if (
+        version !== renderVersion ||
+        documentReference !== pdfDocument
+      ) return;
+
+      const pageElements =
+        bookElement.querySelectorAll(".page");
+
+      const pageElement = pageElements[index];
+
+      if (!pageElement) return;
 
       const canvas = pageElement.querySelector("canvas");
 
-      const context = canvas.getContext("2d");
+      if (!canvas) return;
 
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
+      const context = canvas.getContext("2d", {
+        alpha: false
+      });
 
-      await page.render({
+      if (!context) {
+        throw new Error("Canvas tidak tersedia.");
+      }
+
+      const viewport = pdfPage.getViewport({
+        scale: 1.5
+      });
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      canvas.style.display = "block";
+      canvas.style.background = "#ffffff";
+
+      renderTask = pdfPage.render({
         canvasContext: context,
-        viewport: viewport
-      }).promise;
+        viewport: viewport,
+        background: "#ffffff"
+      });
+
+      await renderTask.promise;
+
+      if (
+        version !== renderVersion ||
+        documentReference !== pdfDocument
+      ) return;
 
       renderedPages.add(index);
 
-      page.cleanup();
+      pdfPage.cleanup();
 
-    } catch(error) {
+    } catch (error) {
 
-      console.error(
-        "Gagal merender halaman:",
-        index + 1,
-        error
-      );
+      if (error.name !== "RenderingCancelledException") {
+        console.error(
+          "Gagal merender halaman " + (index + 1),
+          error
+        );
+      }
 
     } finally {
 
@@ -2904,7 +3062,6 @@ async function renderPage(index) {
   renderingPages.set(index, promise);
 
   return promise;
-
 }
 
 
