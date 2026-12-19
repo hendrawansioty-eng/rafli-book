@@ -2839,10 +2839,9 @@ bookPageElements.push(page);
   ).matches;
 
   const availableWidth = Math.max(
-    240,
-    bookElement.parentElement.clientWidth - 12
-  );
-
+  280,
+  bookElement.parentElement.clientWidth - 4
+);
   // Satu halaman di HP, dua halaman di layar besar
   let pageWidth = isMobile
     ? availableWidth - 8
@@ -2857,8 +2856,8 @@ bookPageElements.push(page);
 
   
   const maxHeight = Math.min(
-    window.innerHeight * (isMobile ? 0.60 : 0.75),
-    820
+  window.innerHeight * (isMobile ? 0.78 : 0.82),
+  1000
 );
 
   if (pageHeight > maxHeight) {
