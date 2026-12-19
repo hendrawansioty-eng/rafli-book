@@ -2151,6 +2151,16 @@ body.light-mode #readerPanel .book-area {
         font-size: 12px;
     }
 }
+ @media (max-width: 700px) {
+    #readerPanel .book-area {
+        padding: 3px 1px !important;
+    }
+
+    #readerPanel #book {
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+ }
   
 </style>
 </head>
@@ -2837,10 +2847,11 @@ renderVersion++;
 
   let pageHeight = pageWidth * ratio;
 
+  
   const maxHeight = Math.min(
-    window.innerHeight * (isMobile ? 0.52 : 0.68),
-    760
-  );
+    window.innerHeight * (isMobile ? 0.60 : 0.75),
+    820
+);
 
   if (pageHeight > maxHeight) {
     pageHeight = maxHeight;
