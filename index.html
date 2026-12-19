@@ -2655,7 +2655,10 @@ let total = 0;
 let zoom = 1;
 let readerMode = "book";
 
+
 let renderVersion = 0;
+let bookPageElements = [];
+
 const renderedPages = new Set();
 const renderingPages = new Map();
 
@@ -2799,9 +2802,12 @@ renderVersion++;
     pageFlip = null;
   }
 
-  bookElement.innerHTML = "";
-  renderedPages.clear();
-  renderingPages.clear();
+  
+bookElement.innerHTML = "";
+bookPageElements = [];
+
+renderedPages.clear();
+renderingPages.clear();
 
   const version = renderVersion;
 
@@ -2814,8 +2820,10 @@ renderVersion++;
     const canvas = document.createElement("canvas");
     canvas.dataset.page = i + 1;
 
-    page.appendChild(canvas);
-    bookElement.appendChild(page);
+page.appendChild(canvas);
+bookElement.appendChild(page);
+bookPageElements.push(page);
+    
   }
 
   const firstPdfPage = await pdfDocument.getPage(1);
@@ -3007,11 +3015,7 @@ async function renderPage(index, version = renderVersion) {
         documentReference !== pdfDocument
       ) return;
 
-      const pageElements =
-        bookElement.querySelectorAll(".page");
-
-      const pageElement = pageElements[index];
-
+      const pageElement = bookPageElements[index];
       if (!pageElement) return;
 
       const canvas = pageElement.querySelector("canvas");
@@ -3055,12 +3059,16 @@ async function renderPage(index, version = renderVersion) {
 
     } catch (error) {
 
+      
       if (error.name !== "RenderingCancelledException") {
-        console.error(
-          "Gagal merender halaman " + (index + 1),
-          error
-        );
-      }
+    console.error(
+        "Gagal merender halaman " + (index + 1),
+        error
+    );
+
+    loading.textContent =
+      "Gagal menampilkan halaman " + (index + 1);
+      }                      
 
     } finally {
 
