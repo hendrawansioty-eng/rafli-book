@@ -2952,11 +2952,20 @@ bookPageElements.push(page);
   totalPages.textContent = "/ " + total;
 }
 
-// RESPONSIVE SAAT UKURAN LAYAR BERUBAH
-
+// RESPONSIVE SAAT LEBAR LAYAR BERUBAH
 let resizeTimer;
+let lastReaderWidth = document.documentElement.clientWidth;
 
 window.addEventListener("resize", function() {
+
+  const newWidth = document.documentElement.clientWidth;
+
+  // Abaikan perubahan tinggi layar akibat bilah browser HP
+  if (Math.abs(newWidth - lastReaderWidth) < 50) {
+    return;
+  }
+
+  lastReaderWidth = newWidth;
 
   if (!pdfDocument || readerMode !== "book") return;
 
