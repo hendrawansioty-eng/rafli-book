@@ -1579,6 +1579,23 @@ body.light-mode #readerPanel #pageStatus {
     font-size: 12px;
   }
     }
+ #readerPanel .reader-main {
+  max-width: none;
+  padding: 4px;
+}
+
+#readerPanel .book-area {
+  gap: 4px;
+}
+
+#readerPanel #book {
+  max-width: none;
+}
+
+#readerPanel .page canvas {
+  width: 100%;
+  height: 100%;
+  }
   
 </style>
 </head>
@@ -2256,41 +2273,17 @@ bookPageElements.push(page);
     scale: 1
   });
 
-  const isMobile = window.matchMedia(
-    "(max-width: 700px)"
-  ).matches;
-
-  const availableWidth = Math.max(
-  280,
-  bookElement.parentElement.clientWidth - 4
-);
-  // Satu halaman di HP, dua halaman di layar besar
-  let pageWidth = isMobile
-    ? availableWidth - 8
-    : (availableWidth - 20) / 2;
-
-  pageWidth = Math.min(pageWidth, 850);
+    const pageWidth = Math.max(
+    1,
+    Math.floor(bookElement.parentElement.clientWidth)
+  );
 
   const ratio =
     originalViewport.height / originalViewport.width;
 
-  let pageHeight = pageWidth * ratio;
+  const pageHeight = Math.round(pageWidth * ratio);
 
-  
-  const maxHeight = Math.min(
-  Math.max(250, window.innerHeight - 160),
-  1200
-);
-
-  if (pageHeight > maxHeight) {
-    pageHeight = maxHeight;
-    pageWidth = pageHeight / ratio;
-  }
-
-  pageWidth = Math.max(180, Math.round(pageWidth));
-  pageHeight = Math.round(pageHeight);
-
-  bookElement.style.width = "100%";
+  bookElement.style.width = pageWidth + "px";
   bookElement.style.height = pageHeight + "px";
 
   if (!St || !St.PageFlip) {
@@ -2300,21 +2293,17 @@ bookPageElements.push(page);
   pageFlip = new St.PageFlip(bookElement, {
     width: pageWidth,
     height: pageHeight,
-    size: "stretch",
-    minWidth: 180,
-    maxWidth: 850,
-    minHeight: 250,
-    maxHeight: 900,
-    showCover: true,
+    size: "fixed",
+    showCover: false,
     usePortrait: true,
     mobileScrollSupport: false,
     flippingTime: 800,
     drawShadow: true,
     maxShadowOpacity: 0.5,
-    autoSize: true,
+    autoSize: false,
     startPage: 0
   });
-
+  
   const pages = bookElement.querySelectorAll(".page");
 
   pageFlip.loadFromHTML(pages);
