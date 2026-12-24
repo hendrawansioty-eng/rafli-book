@@ -1416,6 +1416,169 @@ body {
     font-size: 12px;
   }
 }
+/* RAFBOOK - TAMPILAN PEMBACA BARU */
+#readerPanel {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+#readerPanel .reader-layout {
+  display: block;
+  width: 100%;
+}
+
+#readerPanel .reader-sidebar,
+#readerPanel .reader-tools,
+#readerPanel .reader-profile,
+#readerPanel .reader-brand-text p,
+#readerPanel .pdf-top-action {
+  display: none !important;
+}
+
+#readerPanel .reader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #080808;
+  border-bottom: 1px solid #a77b26;
+}
+
+#readerPanel .reader-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+#readerPanel .reader-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+#readerPanel .reader-brand-text h2 {
+  margin: 0;
+  color: #f6cb68;
+  font: bold clamp(16px, 3vw, 25px) Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+#readerPanel .reader-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#readerPanel .reader-main {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 8px 10px;
+}
+
+#readerPanel .book-area {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent;
+}
+
+#readerPanel #book {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#readerPanel #pageStatus {
+  padding: 4px 0;
+  font-size: 13px;
+  color: #eac36b;
+}
+
+#readerPanel .page-control {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+#readerPanel .page-control button,
+#readerPanel .pdf-center-label {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #c99b3a;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #252017, #080808);
+  color: #ffe19a;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 0 10px #d6a32b30;
+}
+
+#readerPanel .pdf-center-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+#readerPanel #progress {
+  width: 100%;
+  height: 3px;
+  margin: 8px 0;
+}
+
+body.light-mode #readerPanel .reader-header {
+  background: #fff;
+}
+
+body.light-mode #readerPanel .reader-brand-text h2 {
+  color: #91651d;
+}
+
+body.light-mode #readerPanel #pageStatus {
+  color: #805818;
+}
+
+@media (max-width: 600px) {
+  #readerPanel .reader-header {
+    padding: 8px;
+  }
+
+  #readerPanel .reader-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  #readerPanel .reader-main {
+    padding: 5px;
+  }
+
+  #readerPanel .page-control button,
+  #readerPanel .pdf-center-label {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  #readerPanel .reader-header-actions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+    }
   
 </style>
 </head>
@@ -1570,7 +1733,7 @@ body {
     >
 
     <div class="reader-brand-text">
-      <h2>RAFLI <span>BOOK</span></h2>
+      <h2>RAFBOOK</h2>
       <p>Perpustakaan Digital Modern</p>
     </div>
   </div>
@@ -1687,8 +1850,12 @@ body {
     <div class="page-control">
 
       <button id="prev" type="button" disabled>
-        ❮❮ Sebelumnya
-      </button>
+  ❮ Sebelumnya
+</button>
+
+<label for="pdfFile" class="pdf-center-label">
+  📂 Pilih PDF
+</label>
 
       <button id="next" type="button" disabled>
         Berikutnya ❯❯
@@ -2111,8 +2278,8 @@ bookPageElements.push(page);
 
   
   const maxHeight = Math.min(
-  window.innerHeight * (isMobile ? 0.78 : 0.82),
-  1000
+  Math.max(250, window.innerHeight - 160),
+  1200
 );
 
   if (pageHeight > maxHeight) {
@@ -2550,9 +2717,6 @@ if (readerFeatureContent && readerBottomTools) {
     readerFeatureContent.appendChild(readerBottomTools);
 }
 
-if (readerFeatureContent && themeToggle) {
-    readerFeatureContent.appendChild(themeToggle);
-}
 
 // Tombol Beranda membuka panel tanpa menutup buku
 if (readerHomeBtn && readerFeaturePanel) {
