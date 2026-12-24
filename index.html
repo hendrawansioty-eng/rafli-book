@@ -1596,6 +1596,50 @@ body.light-mode #readerPanel #pageStatus {
   width: 100%;
   height: 100%;
   }
+#readerPanel .page-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+#readerPanel .page-control #prev {
+  justify-self: start;
+}
+
+#readerPanel .page-control #next {
+  justify-self: end;
+}
+
+#readerPanel .page-control .zoom-nav {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  #readerPanel .page-control {
+    gap: 3px;
+  }
+
+  #readerPanel .page-control #prev,
+  #readerPanel .page-control #next,
+  #readerPanel .pdf-center-label {
+    padding: 10px 5px;
+    font-size: clamp(9px, 2.7vw, 12px);
+    white-space: nowrap;
+  }
+
+  #readerPanel .page-control .zoom-nav {
+    width: 27px;
+    min-width: 27px;
+    height: 32px;
+  }
+  }
   
 </style>
 </head>
@@ -1757,10 +1801,6 @@ body.light-mode #readerPanel #pageStatus {
 
   <div class="reader-header-actions">
     
-<button id="readerHomeBtn" type="button" class="reader-home-btn">
-    🏠 Beranda
-</button>
-
     <button id="themeToggle" type="button">
       ☀️ Mode Siang⌄
     </button>
@@ -1864,21 +1904,31 @@ body.light-mode #readerPanel #pageStatus {
     </div>
 
     <!-- NAVIGASI BUKU -->
-    <div class="page-control">
+<div class="page-control">
 
-      <button id="prev" type="button" disabled>
-  ❮ Sebelumnya
-</button>
+  <button id="prev" type="button" disabled>
+    ❮ Sebelumnya
+  </button>
 
-<label for="pdfFile" class="pdf-center-label">
-  📂 Pilih PDF
-</label>
+  <button id="zoomIn" type="button"
+          class="zoom-nav" aria-label="Perbesar" disabled>
+    +
+  </button>
 
-      <button id="next" type="button" disabled>
-        Berikutnya ❯❯
-      </button>
+  <label for="pdfFile" class="pdf-center-label">
+    📂 Pilih PDF
+  </label>
 
-    </div>
+  <button id="zoomOut" type="button"
+          class="zoom-nav" aria-label="Perkecil" disabled>
+    −
+  </button>
+
+  <button id="next" type="button" disabled>
+    Berikutnya ❯❯
+  </button>
+
+</div>
 
     <!-- FITUR BAWAH -->
     <div class="reader-bottom-tools">
@@ -1902,23 +1952,6 @@ body.light-mode #readerPanel #pageStatus {
 
       <div class="bottom-tool">
 
-        <div class="zoom-controls">
-
-          <button id="zoomOut" type="button" disabled>
-            −
-          </button>
-
-          <button id="zoomIn" type="button" disabled>
-            +
-          </button>
-
-        </div>
-
-        <span>Zoom</span>
-
-      </div>
-
-      <div class="bottom-tool">
 
         <button id="fullscreen" type="button">
           ⛶
