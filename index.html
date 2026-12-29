@@ -1734,7 +1734,19 @@ body.light-mode #readerPanel #pageStatus {
   #logoutBtn {
     display: none !important;
   }
+#readerToolsSlot .reader-bottom-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 15px;
+}
 
+#readerToolsSlot .reader-bottom-tools button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+  }
 </style>
 </head>
 
@@ -1910,7 +1922,8 @@ body.light-mode #readerPanel #pageStatus {
     <p class="feature-subtitle">Perpustakaan Digital</p>
 
     <div id="readerFeatureContent">
-
+<div class="feature-heading">FITUR PEMBACA</div>
+<div id="readerToolsSlot"></div>
       <div class="feature-heading">PERPUSTAKAAN</div>
 
       <button type="button" data-feature="library">
@@ -2873,7 +2886,14 @@ const readerFeaturePanel = document.getElementById("readerFeaturePanel");
 const closeFeaturePanelBtn = document.getElementById("closeFeaturePanelBtn");
 const resumeReadingBtn = document.getElementById("resumeReadingBtn");
 const sidebarLogoutBtn = document.getElementById("sidebarLogoutBtn");
+const readerToolsSlot = document.getElementById("readerToolsSlot");
+const readerBottomTools = document.querySelector(
+    "#readerPanel .reader-bottom-tools"
+);
 
+if (readerToolsSlot && readerBottomTools) {
+    readerToolsSlot.appendChild(readerBottomTools);
+}
 function openReaderMenu() {
     readerFeaturePanel.style.display = "flex";
     document.body.style.overflow = "hidden";
