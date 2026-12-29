@@ -1783,7 +1783,26 @@ body.light-mode #readerPanel #pageStatus {
   
 <div id="readerPanel" style="display:none;">
 
-<!-- HEADER PREMIUM RAFLI BOOK -->
+  <!-- HEADER RAFBOOK -->
+<div class="reader-header">
+  <div class="reader-brand">
+    <img
+      class="reader-logo"
+      src="logo-rafli-book-final.png"
+      alt="RAFBOOK"
+    >
+    <div class="reader-brand-text">
+      <h2>RAFBOOK</h2>
+    </div>
+  </div>
+
+  <div class="reader-header-actions">
+    <button id="readerHomeBtn" type="button">
+      ☰ Beranda
+    </button>
+  </div>
+</div>
+
 <!-- PANEL FITUR PEMBACA -->
 <div id="readerFeaturePanel" class="reader-feature-overlay" style="display:none;">
     <div class="reader-feature-card">
@@ -1867,7 +1886,11 @@ body.light-mode #readerPanel #pageStatus {
         Sedang membuka buku...
       </div>
 
-      <div id="book"></div>
+      <div id="pageStatus" class="status">
+  Belum ada PDF dibuka
+</div>
+
+<div id="book"></div>
 
     </div>
 
@@ -2510,20 +2533,21 @@ async function renderPage(index, version = renderVersion) {
 
 // MEMPERBARUI INFORMASI HALAMAN
 function updateStatus(index) {
-
   const current = index + 1;
 
-  pageNumber.value = current;
+  if (pageNumber) {
+    pageNumber.value = current;
+  }
 
-  pageStatus.textContent =
-    "Halaman " + current + " dari " + total;
+  if (pageStatus) {
+    pageStatus.textContent =
+      "Halaman " + current + " dari " + total;
+  }
 
-  const percentage =
-    (current / total) * 100;
-
-  progressBar.style.width =
-    percentage + "%";
-
+  if (progressBar && total > 0) {
+    progressBar.style.width =
+      ((current / total) * 100) + "%";
+  }
 }
 
  // HALAMAN SEBELUMNYA
@@ -2705,7 +2729,6 @@ const readerFeatureContent = document.getElementById("readerFeatureContent");
 const readerBottomTools = document.querySelector(
     "#readerPanel .reader-bottom-tools"
 );
-const themeToggle = document.getElementById("themeToggle");
 
 if (readerFeatureContent && readerBottomTools) {
     readerFeatureContent.appendChild(readerBottomTools);
@@ -2908,34 +2931,6 @@ logoutBtn.addEventListener("click", async () => {
 
 });
  
-// =====================================
-// MODE SIANG DAN MALAM RAFLI BOOK
-// =====================================
-
-function updateThemeButton() {
-
-  if (document.body.classList.contains("light-mode")) {
-
-    themeToggle.textContent = "🌞 Mode Siang";
-
-  } else {
-
-    themeToggle.textContent = "🌙 Mode Malam";
-
-
-  }
-
-}
-
-themeToggle.addEventListener("click", function() {
-
-  document.body.classList.toggle("light-mode");
-
-  updateThemeButton();
-
-});
-
-updateThemeButton();
 
 // ===============================
 // SISTEM BOOKMARK RAFLI BOOK
