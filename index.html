@@ -1900,40 +1900,29 @@ body.light-mode #readerPanel #pageStatus {
 
 <!-- HEADER PREMIUM RAFLI BOOK -->
 <header class="reader-header">
-  <div id="readerTopStatus"></div>
-<div id="pageStatus" class="status">
-        0 / 0
-</div>
-  
-  <button id="themeToggle" type="button">
-    🌙
+  <button id="logoutBtn" type="button">
+    ↪ Keluar
   </button>
-</header>
-  
-  <div class="reader-brand">
-    <img
-      src="logo-rafli-book-final.png"
-      alt="Logo RAFBOOK"
-      class="reader-logo"
-    >
 
-    <div class="reader-brand-text">
-      <h2>RAFBOOK</h2>
-      <p>Perpustakaan Digital Modern</p>
-    </div>
+  <div id="readerTopStatus">
+    <div id="pageStatus" class="status">0 / 0</div>
   </div>
 
   <div class="reader-header-actions">
-    
-    <button id="themeToggle" type="button">
-      ☀️ Mode Siang⌄
+    <button id="bookmarkBtn" type="button" disabled>
+      🔖
     </button>
 
-    <div class="reader-profile" aria-label="Profil pengguna">
-      👤
-    </div>
+    <button id="fullscreen" type="button">
+      ⛶
+    </button>
+
+    <button id="themeToggle" type="button">
+      🌙 Mode Malam
+    </button>
   </div>
 </header>
+  
 <!-- PANEL FITUR PEMBACA -->
 <div id="readerFeaturePanel" class="reader-feature-overlay" style="display:none;">
     <div class="reader-feature-card">
