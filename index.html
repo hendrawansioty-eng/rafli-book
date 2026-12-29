@@ -1640,7 +1640,97 @@ body.light-mode #readerPanel #pageStatus {
     height: 32px;
   }
   }
-  
+ /* SIDEBAR RAFBOOK */
+
+.reader-feature-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    background: rgba(0,0,0,.75);
+}
+
+.reader-feature-card {
+    width: min(340px, 85vw);
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px 16px;
+    background: linear-gradient(160deg, #191919, #080808);
+    border-right: 2px solid #d7b77b;
+    box-shadow: 8px 0 30px #0009;
+    animation: rafbookSlideIn .25s ease-out;
+}
+
+@keyframes rafbookSlideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+.feature-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.feature-header h2 {
+    color: #f6cb68;
+    letter-spacing: 2px;
+}
+
+.feature-header button {
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+
+.feature-subtitle {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.feature-heading {
+    color: #d7b77b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 22px 0 10px;
+}
+
+#readerFeatureContent button {
+    display: block;
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    text-align: left;
+    color: white;
+    background: #171717;
+    border: 1px solid #393126;
+    border-radius: 9px;
+}
+
+#readerFeatureContent button:hover {
+    border-color: #d7b77b;
+    background: #292218;
+}
+
+#readerFeatureContent .premium-menu {
+    color: #ffdc75;
+    border-color: #b38b50;
+}
+
+#readerFeatureContent #sidebarLogoutBtn {
+    color: #ff9999;
+    margin-top: 15px;
+}
+
+.resume-reading-btn {
+    width: 100%;
+    margin-top: 25px;
+    background: linear-gradient(145deg, #e9bd60, #a77b26);
+    color: #111;
+    border: none;
+    border-radius: 10px;
+        }
 </style>
 </head>
 
@@ -1798,30 +1888,84 @@ body.light-mode #readerPanel #pageStatus {
 
   <div class="reader-header-actions">
     <button id="readerHomeBtn" type="button">
-      ☰ Beranda
-    </button>
+  ☰ Menu
+</button>
   </div>
 </div>
 
-<!-- PANEL FITUR PEMBACA -->
-<div id="readerFeaturePanel" class="reader-feature-overlay" style="display:none;">
-    <div class="reader-feature-card">
-        <button id="closeFeaturePanelBtn" type="button"
-                class="feature-close-btn">✕</button>
+<!-- SIDEBAR RAFBOOK -->
+<div id="readerFeaturePanel" class="reader-feature-overlay">
 
-        <h2>Fitur RAFLI BOOK</h2>
-        <p>Atur pengalaman membaca buku Anda.</p>
+  <div class="reader-feature-card">
 
-        <div id="readerFeatureContent">
-            <!-- Tombol fitur yang sudah ada akan dipindahkan ke sini -->
-        </div>
-
-        <button id="resumeReadingBtn" type="button"
-                class="resume-reading-btn">
-            Mulai Membaca
-        </button>
+    <div class="feature-header">
+      <h2>RAFBOOK</h2>
+      <button id="closeFeaturePanelBtn" type="button">✕</button>
     </div>
+
+    <p class="feature-subtitle">Perpustakaan Digital</p>
+
+    <div id="readerFeatureContent">
+
+      <div class="feature-heading">PERPUSTAKAAN</div>
+
+      <button type="button" data-feature="library">
+        📚 Perpustakaan Digital
+      </button>
+
+      <button type="button" data-feature="bookmarks">
+        🔖 Buku Tersimpan
+      </button>
+
+      <button type="button" data-feature="history">
+        ◷ Riwayat Membaca
+      </button>
+
+      <button type="button" data-feature="statistics">
+        ▥ Statistik Membaca
+      </button>
+
+      <button type="button" data-feature="achievements">
+        🏆 Pencapaian
+      </button>
+
+      <div class="feature-heading">KEANGGOTAAN</div>
+
+      <button type="button" class="premium-menu" data-feature="premium">
+        ♛ RAFBOOK Premium (PRO)
+      </button>
+
+      <button type="button" data-feature="english">
+        🇬🇧 Belajar Bahasa Inggris
+      </button>
+
+      <button type="button" data-feature="arabic">
+        🇸🇦 Belajar Bahasa Arab
+      </button>
+
+      <div class="feature-heading">LAINNYA</div>
+
+      <button type="button" data-feature="settings">
+        ⚙ Pengaturan
+      </button>
+
+      <button type="button" data-feature="about">
+        ⓘ Tentang RAFBOOK
+      </button>
+
+      <button type="button" id="sidebarLogoutBtn">
+        ↪ Keluar
+      </button>
+
+    </div>
+
+    <button id="resumeReadingBtn" class="resume-reading-btn" type="button">
+      📖 Kembali Membaca
+    </button>
+
+  </div>
 </div>
+       
 <!-- TOMBOL PILIH PDF -->
 <div class="pdf-top-action">
   <label for="pdfFile" class="pdf-main-button">
@@ -2718,51 +2862,51 @@ if (startReadingBtn && homePanel && readerPanel) {
 
         }
 
-// PANEL FITUR PEMBACA
+// SIDEBAR RAFBOOK
+
 const readerHomeBtn = document.getElementById("readerHomeBtn");
 const readerFeaturePanel = document.getElementById("readerFeaturePanel");
 const closeFeaturePanelBtn = document.getElementById("closeFeaturePanelBtn");
 const resumeReadingBtn = document.getElementById("resumeReadingBtn");
-const readerFeatureContent = document.getElementById("readerFeatureContent");
+const sidebarLogoutBtn = document.getElementById("sidebarLogoutBtn");
 
-// Pindahkan kontrol yang sudah ada ke panel, bukan membuat salinannya
-const readerBottomTools = document.querySelector(
-    "#readerPanel .reader-bottom-tools"
-);
-
-if (readerFeatureContent && readerBottomTools) {
-    readerFeatureContent.appendChild(readerBottomTools);
+function openReaderMenu() {
+    readerFeaturePanel.style.display = "flex";
+    document.body.style.overflow = "hidden";
 }
 
-
-// Tombol Beranda membuka panel tanpa menutup buku
-if (readerHomeBtn && readerFeaturePanel) {
-    readerHomeBtn.addEventListener("click", function () {
-        readerFeaturePanel.style.display = "flex";
-    });
+function closeReaderMenu() {
+    readerFeaturePanel.style.display = "none";
+    document.body.style.overflow = "";
 }
 
-// Tutup panel dan kembali membaca
-function closeReaderFeaturePanel() {
-    if (readerFeaturePanel) {
-        readerFeaturePanel.style.display = "none";
+readerHomeBtn.addEventListener("click", openReaderMenu);
+
+closeFeaturePanelBtn.addEventListener("click", closeReaderMenu);
+
+resumeReadingBtn.addEventListener("click", closeReaderMenu);
+
+// Tutup ketika area luar sidebar ditekan
+readerFeaturePanel.addEventListener("click", function(event) {
+    if (event.target === readerFeaturePanel) {
+        closeReaderMenu();
     }
-}
+});
 
-if (closeFeaturePanelBtn) {
-    closeFeaturePanelBtn.addEventListener(
-        "click",
-        closeReaderFeaturePanel
-    );
-}
+// Tutup menggunakan tombol Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeReaderMenu();
+    }
+});
 
-if (resumeReadingBtn) {
-    resumeReadingBtn.addEventListener(
-        "click",
-        closeReaderFeaturePanel
-    );
-}
+// Keluar dari akun
+sidebarLogoutBtn.addEventListener("click", async function() {
+    closeReaderMenu();
+    logoutBtn.click();
+});
 
+  
 // STATUS LOGIN PENGGUNA
 onAuthStateChanged(auth, async (user) => {
 
